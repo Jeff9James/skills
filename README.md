@@ -25,6 +25,13 @@ Use when asked for illustrated notes, a lesson page, or a written companion to a
 - [`thribb-notes/SKILL.md`](thribb-notes/SKILL.md) - main skill: concrete seed, pause-and-reveal exercises, figures tied to the prose by color, honest caveats.
 - [`thribb-notes/references/evidence-and-coverage.md`](thribb-notes/references/evidence-and-coverage.md) - what was and was not reviewed.
 
+## flow-notes
+
+Use whenever asked for notes, a notebook, a study guide or a revision document on any subject, in any format except video or audio. Notes written the way a good student writes by hand: each idea leads into the next, with small diagrams placed exactly where the idea appears.
+
+- [`flow-notes/SKILL.md`](flow-notes/SKILL.md) - main skill: definition then example, arrows for logic, every new tool motivated by the failure of the old one, rules with reasons, worked formulas, flagged exceptions and limits.
+- [`flow-notes/references/worked-pattern.md`](flow-notes/references/worked-pattern.md) - a short example of the writing pattern on a neutral topic.
+
 "thribb" is an independent name. These are not official 3Blue1Brown products and make no quality or parity claim.
 
 MIT licensed.
