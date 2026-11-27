@@ -88,3 +88,7 @@ Two skills sit in this directory as-is. Read both before you write any notes or 
 - `i-have-adhd/skills/i-have-adhd/SKILL.md` (ADHD-shaped output). Apply it to how you deliver and present the work: lead with the action or the answer, number multi-step procedures, restate state ("Chapter 3 of 9 done"), keep tangents out of the main line, give specific time estimates, and make finished work visible. Inside the notes this means short bounded steps, a chapter summary box, and no buried results.
 
 Where a companion rule fights the flow style on a single line, keep the flow and shorten the line.
+
+## Images and diagrams
+
+Never limit the notes to the figures in the source. Redraw source figures cleaner, and add your own diagrams, plots, tables and sketches wherever one makes an idea easier to see. Put each figure at the exact line it supports. Do whatever it takes to make the idea easy to understand.
