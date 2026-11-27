@@ -32,6 +32,12 @@ Use whenever asked for notes, a notebook, a study guide or a revision document o
 - [`flow-notes/SKILL.md`](flow-notes/SKILL.md) - main skill: definition then example, arrows for logic, every new tool motivated by the failure of the old one, rules with reasons, worked formulas, flagged exceptions and limits.
 - [`flow-notes/references/worked-pattern.md`](flow-notes/references/worked-pattern.md) - a short example of the writing pattern on a neutral topic.
 
+## tastelikeme
+
+Use when the user wants content generated in their own taste, learned from what they save (Pinterest, are.na, X bookmarks, a local folder) and refined by thumbs up/down verdicts, using the [tastelikeme](https://github.com/Unselfisheologism/tastelikeme) CLI.
+
+- [`tastelikeme/SKILL.md`](tastelikeme/SKILL.md) - main skill: pick a source first, vision for images, matching modality, a proactive loop on the user's cadence, specific verdicts, emergent branches (never predefined), distill the rubric when told to stop.
+
 "thribb" is an independent name. These are not official 3Blue1Brown products and make no quality or parity claim.
 
 MIT licensed.
