@@ -79,3 +79,12 @@ Chapter title (underlined)
 ```
 
 See `references/worked-pattern.md` for a short example of the style on a neutral topic.
+
+## Companion skills (use them every time you write notes)
+
+Two skills sit in this directory as-is. Read both before you write any notes or notebook, and apply them on top of the flow style above.
+
+- `asd-ste100-skill/SKILL.md` (Simplified Technical English). Apply the **STE-flavored** mode to the prose of the notes: active voice, short sentences (about 20 words), one instruction or idea per sentence, no phrasal verbs, no semicolons, no stacked noun phrases, one word for one meaning (pick "check" and keep it). Keep the flow: arrow chains, BUT/ALWAYS/NEVER lines, formula then example. Typeset maths is not prose, so leave it alone.
+- `i-have-adhd/skills/i-have-adhd/SKILL.md` (ADHD-shaped output). Apply it to how you deliver and present the work: lead with the action or the answer, number multi-step procedures, restate state ("Chapter 3 of 9 done"), keep tangents out of the main line, give specific time estimates, and make finished work visible. Inside the notes this means short bounded steps, a chapter summary box, and no buried results.
+
+Where a companion rule fights the flow style on a single line, keep the flow and shorten the line.
