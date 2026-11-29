@@ -25,12 +25,19 @@ Use when asked for illustrated notes, a lesson page, or a written companion to a
 - [`thribb-notes/SKILL.md`](thribb-notes/SKILL.md) - main skill: concrete seed, pause-and-reveal exercises, figures tied to the prose by color, honest caveats.
 - [`thribb-notes/references/evidence-and-coverage.md`](thribb-notes/references/evidence-and-coverage.md) - what was and was not reviewed.
 
-## flow-notes
+## notebook-notes
 
-Use whenever asked for notes, a notebook, a study guide or a revision document on any subject, in any format except video or audio. Notes written the way a good student writes by hand: each idea leads into the next, with small diagrams placed exactly where the idea appears.
+Use whenever the user asks for notes, a notebook, chapter notes, revision notes, a summary, a cheat sheet, "notes on X", or "make notes from this video/chapter/link". Writes study notes and whole notebooks in the student's exact personal handwritten style (blue pen on narrow-ruled paper, run-in underlined headings, reasoning chains, worked examples, inline diagrams, zero bullet points) from textbook URLs, YouTube lecture URLs, PDFs or pasted text, in any subject.
 
-- [`flow-notes/SKILL.md`](flow-notes/SKILL.md) - main skill: definition then example, arrows for logic, every new tool motivated by the failure of the old one, rules with reasons, worked formulas, flagged exceptions and limits.
-- [`flow-notes/references/worked-pattern.md`](flow-notes/references/worked-pattern.md) - a short example of the writing pattern on a neutral topic.
+- [`notebook-notes/SKILL.md`](notebook-notes/SKILL.md) - main skill: fidelity contract, Notebook-Markdown spec, workflow from source to rendered ruled-page PDF.
+- [`notebook-notes/references/style-guide.md`](notebook-notes/references/style-guide.md) - the full style bible derived from 14 real notebook pages.
+- [`notebook-notes/references/diagram-recipes.md`](notebook-notes/references/diagram-recipes.md) - how to draw each diagram type in Notebook-Markdown.
+- [`notebook-notes/references/source-ingestion.md`](notebook-notes/references/source-ingestion.md) - getting clean text out of YouTube/textbook/PDF sources.
+- [`notebook-notes/references/worked-example.md`](notebook-notes/references/worked-example.md) - source excerpt to notes, with the transformation explained.
+- [`notebook-notes/scripts/render_notebook.py`](notebook-notes/scripts/render_notebook.py) - Notebook-Markdown to ruled-notebook HTML/PDF/PNG.
+- [`notebook-notes/scripts/lint_notes.py`](notebook-notes/scripts/lint_notes.py) - mechanical style lint.
+- [`notebook-notes/scripts/get_transcript.py`](notebook-notes/scripts/get_transcript.py) - YouTube transcript fetcher with fallbacks.
+- [`notebook-notes/assets/samples/`](notebook-notes/assets/samples/) - the student's 14 real pages + index.
 
 ## tastelikeme
 
