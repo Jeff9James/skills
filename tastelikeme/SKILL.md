@@ -63,3 +63,7 @@ When the user asks you to remake a video and provides a link:
 4. Keep scene order and match the source duration, frame rate and aspect ratio. Encode the rendered frames with ffmpeg using libx264.
 5. Match the source's visual treatment as well as its scene sequence. Flat silhouettes are a poor substitute when the reference uses soft, glowing figures. Add glow and atmospheric detail where the source has them; do not treat a scene match as sufficient.
 6. State simplifications plainly. If a panel stands in for real footage, say plainly that it is drawn, not photographed. Disclose meaningful cuts, omitted audio, or other differences from the source.
+
+## Code-drawn print and poster techniques
+
+For image pieces, `references/python-print-techniques.md` holds a distilled toolkit from fofr.ai's pure-Python poster pipeline (subtractive spot-ink overprint, procedural paper height fields, tapered halftone screens, exact HarfBuzz/Skia typography with EDT kerning checks, boolean type cuts with sliver audits, and analog film/print passes). It also records two review lessons: always use the independent critic (self-review rubber-stamps), and never let the critic polish away raw mood — the user decides which rough textures stay. Read it before rendering poster, print or album-art style pieces.
