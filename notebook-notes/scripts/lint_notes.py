@@ -6,6 +6,7 @@ Usage: python lint_notes.py notes.md        exit 1 if any ERROR, 0 otherwise.
 ERROR = breaks a hard rule. WARN = probably drifting from the student's style; fix or justify.
 It cannot judge voice or accuracy: still read the draft against the checklist.
 """
+import math
 import re
 import sys
 
@@ -67,14 +68,33 @@ def main(path):
     if blanks:
         warns.append('4+ consecutive blank lines: use at most 3')
 
-    for i, pg in enumerate(pages(md), 1):
+    all_pages = pages(md)
+    for i, pg in enumerate(all_pages, 1):
         text = [l for _, l, f in pg if not f and not l.startswith('<!--')]
         body = '\n'.join(text)
         words = len(re.findall(r'\w+', re.sub(r'[_=\[\]{}|~]', ' ', body)))
         tag = f'page {i}'
         has_fig = any(f for _, _, f in pg)
-        if words and words < 120 and not has_fig:
-            warns.append(f'{tag}: only {words} words (sparse; real pages ≈ 350-450 incl. formulas unless diagram-heavy)')
+        # estimated ruled lines used: text wraps at ~65 chars/line at the default font;
+        # each fence line, blank line and table row costs about one line, plus ~2 per figure block
+        est = 0
+        prev_fence = False
+        for _, l, f in pg:
+            if l.startswith('<!--'):
+                continue
+            if f:
+                est += 1
+                if not prev_fence:
+                    est += 2
+            elif not l.strip():
+                est += 1
+            else:
+                est += max(1, math.ceil(len(l) / 65))
+            prev_fence = f
+        if words and words < 200 and not has_fig:
+            warns.append(f'{tag}: only {words} words (sparse; real pages = 350-450 incl. formulas unless diagram-heavy)')
+        if est < 26 and i < len(all_pages):
+            warns.append(f'{tag}: fills only ~{est} of 40 ruled lines before a page break; the student inks 34-38 lines/page. Pull the next concept in, add examples/exceptions, do not break early')
         if words > 650:
             warns.append(f'{tag}: {words} words: will overflow into extra pages, check density/copying')
         if words >= 60:

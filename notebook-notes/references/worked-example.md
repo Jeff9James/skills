@@ -44,6 +44,8 @@ H_{2}S → H_{2}Te B.P ↑ cuz size ↑, BUT H_{2}O is way higher than the trend
 
 Things you must **not** do with this transcript: write "Hydrogen bonding is an attractive interaction that occurs when…", use bullets for the two types, add a closing sentence, or reproduce the group-16 table in full.
 
+**Fill warning:** this demo output is ONE concept block, which is only part of a page. The student's real pages hold 2–4 blocks like this (see style-guide §2: [S05] = Z-calcs + bond-angle argument + VSEPR rules + a 12-row table on one page). In a real chapter, start the next concept on the next ruled line and keep the page full; never let one topic drift onto its own page. See SKILL.md "Coverage and density contract".
+
 ---
 
 ## B. Physics (inferred style): textbook paragraph → notes

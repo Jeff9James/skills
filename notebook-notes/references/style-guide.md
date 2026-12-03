@@ -17,7 +17,7 @@ The notes sound like a good teacher talking to themselves: short, causal, slight
 ## 2. Page model
 
 - **Paper ✔** Single-ruled, narrow (~34–38 lines per page) with a printed vertical margin line on the left. One line of writing per ruled line. Text starts right of the margin; the strip left of the margin holds tags.
-- **Density ✔** Edge to edge, every line used. Roughly 350–450 words per page, including formulas, with 1–3 diagrams (approximate; these were counted by eye). Blank ruled lines are rare: 0–1 between sections, up to ~3 before a major topic switch [S06].
+- **Density ✔** Edge to edge, every line used: ~34–38 inked lines per page, roughly 10–15 words per line, 350–450 words per page including formulas, with 1–3 small diagrams (2–6 ruled lines tall). Blank ruled lines are rare: 0–1 between sections, up to ~3 before a major topic switch [S06]. A page holds several concept blocks, not one topic: [S05] packs the NH₃/H₂O Z-calcs, the 109°28′ → 107°/105° bond-angle argument, the VSEPR naming, rules ①②③ and a 12-row Z/BP/LP/Geometry/Shape table onto one page. Half-empty pages and one-topic-per-page are the failure mode the student rejects as "information-scarce".
 - **Ink ✔** Blue pen for all running text, formulas and most diagrams. **◐** Black pen on some pages for headings/re-emphasis [S03, S14]. **◐** Pencil (grey) for connector arrows, loops and cross-page links such as the big "THIS IS WHY" arrow [S04, S10]. Default: everything blue. Use black or pencil only to mimic those specific jobs.
 - **Chapter header ✔** First page: `Ch.<n> <Short Title>` at the top, underlined with a flourish [S01]. Short title is abbreviated (`Chem Bonding`, not "Chemical Bonding and Molecular Structure").
 - **Key-equivalence bar ◐** On that first page, beside the header, a mini fact separated by a vertical rule: `C:C ↔ C—C  1 bond = 2e⁻ | 2 bond / 3 bond (double/triple) = 4e⁻/6e⁻` [S01]. An optional touch: a one-line "decoder" for the chapter's notation.
@@ -194,9 +194,9 @@ Also: where the notes simplify (e.g. "Fluorine has highest charge" meaning elect
 15. No sentence longer than ~8 words copied from the source; no formal textbook register ("It is important to note that …").
 16. Every fact, formula, number and example traces to the source (use `<!-- t=… -->` or page refs in comments).
 17. None of the §12 slips reproduced.
-18. Density: ~350–450 words per rendered page; if pages are sparse, you summarised; if overflowing, you copied.
+18. Density and coverage: ~34–38 inked lines and ~350–450 words per rendered page; every non-final page full; every item of the outline's coverage inventory (each source heading, definition, rule, formula, worked example, exercise, comparison, exception) present in the notes or consciously replaced by a `read txtbk …` pointer. If pages are sparse, you summarised; if overflowing, you copied.
 19. Rendered preview inspected: lines aligned, no overflow, diagrams legible.
 
 ## 14. User corrections (append here via skill-creator)
 
-_None yet._ When the student says "I never write X" or "I always draw Y", add a dated line here so it persists.
+- **2026-12-03:** The first notebooks built with this skill (Chem 131 pp / 16 chapters, Physics 144 pp / 14, Maths 1 62 pp, Maths 2 74 pp) were rejected: "too information-scarce", while his own Ch.5 pages are "information-dense in my most digestable way". The fix is the coverage and density contract in SKILL.md: full pages (34–38 inked lines), several concept blocks per page, packed examples, and nothing from the source dropped. His own pace: 14 dense pages for one heavy chemistry chapter.
