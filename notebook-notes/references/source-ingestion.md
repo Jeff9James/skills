@@ -67,7 +67,7 @@ Decide per concept:
 - **Pointer only** (`read txtbk table.` / `learn CCl₄, H₂O, Cl₂, H₂ molecules.`) if it is a long table, a list to memorise, or fine print.
 - **Skip** and say so in the final message if it is out of scope (history, applications) or you couldn't read it.
 
-Rough sizing from the samples: dense, about 350–450 words per notebook page. A short lecture (~20–30 min) usually lands at a few pages; a textbook chapter section at one to two pages. Let the content decide; never pad.
+Sizing: judge by coverage of the source, never by words per page. A short lecture (~20–30 min) usually lands at a few pages; a textbook chapter section at one to two pages. Let the content decide; never pad.
 
 ## 7. Provenance and coverage
 

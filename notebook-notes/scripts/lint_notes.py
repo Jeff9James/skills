@@ -91,12 +91,6 @@ def main(path):
             else:
                 est += max(1, math.ceil(len(l) / 65))
             prev_fence = f
-        if words and words < 200 and not has_fig:
-            warns.append(f'{tag}: only {words} words (sparse; real pages = 350-450 incl. formulas unless diagram-heavy)')
-        if est < 26 and i < len(all_pages):
-            warns.append(f'{tag}: fills only ~{est} of 40 ruled lines before a page break; the student inks 34-38 lines/page. Pull the next concept in, add examples/exceptions, do not break early')
-        if words > 650:
-            warns.append(f'{tag}: {words} words: will overflow into extra pages, check density/copying')
         if words >= 60:
             if '∴' not in body:
                 warns.append(f'{tag}: no ∴ (worked examples should end with a ∴ verdict)')
