@@ -48,3 +48,9 @@ Use when the user wants content generated in their own taste, learned from what 
 "thribb" is an independent name. These are not official 3Blue1Brown products and make no quality or parity claim.
 
 MIT licensed.
+
+## blank-spec
+
+Use when the user gives a rough or one-line brief for any kind of piece (poster, image, video, UI, writing) and you should interview them into a detailed, checkable spec before building. Uses the `tastelikeme spec` command. Inspired by the [blank-page](https://github.com/StewdioAI/stewdio-skills/tree/main/skills/blank-page) skill from StewdioAI/stewdio-skills, generalized beyond motion graphics.
+
+- [`blank-spec/SKILL.md`](blank-spec/SKILL.md)
