@@ -42,3 +42,17 @@ canon repo note `NOTE_fofr_python_posters.md`; this file is the operational chec
   Always run the independent critic, never only self-review.
 - Do not let the critic polish away raw analog mood: automated checks catch broken geometry,
   the user decides which rough textures stay.
+
+## Glyph/ASCII overlay on photo (learned 2026-12-05, motocross remake v7->v8)
+
+- A glyph overlay must be bounded by the subject silhouette, never blanket the frame. Jeff on a
+  full-canvas scatter: "the white ascii overlay doesnt match the motorcycle". Build a subject mask
+  (planar background fit from border strips, then color-distance threshold), and start glyph runs
+  only where per-cell mask coverage times darkness passes a threshold; far background gets zero.
+- Runs stay short and broken (2-11 glyphs with multi-cell gaps). Unbroken 15+ chains read as
+  generic ASCII texture, not as the reference's structure.
+- Off-subject texture lives in a few directional "trail clouds" (gaussian ellipses anchored past
+  the subject's motion axis), sparse and short-run, zeroed on the subject itself.
+- When re-rendering a layer, never reuse an inpainted background: glyph ghosts survive diffusion
+  inpainting. Rebuild flat backgrounds synthetically (planar gradient + low-frequency mottling +
+  grain) and composite the subject back with a feathered mask.
