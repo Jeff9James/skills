@@ -76,3 +76,15 @@ Source: the tastelabs.com research (their paper arXiv 2612.04369, DesignPref, th
 2. **Calibrate the critic.** Run the critic on pieces the user liked and on pieces they disliked, then `tastelikeme critic calibrate`. It must pass (8/10 or more) every liked piece and fail every disliked one. It exits 1 and lists mismatches otherwise. Until it says `calibrated`, treat the critic's pass as a hint, not a gate.
 3. **Log the steps of approved work.** For each piece, `tastelikeme step add --piece P --text "<what was done and why>"` as you go (brief, reference study, mockup, layout, fixes). Steps of liked pieces appear under the liked exemplars in `brief`. The process is the training signal, not only the final image.
 4. **Slop check for sites.** `tastelikeme slop --file page.html` (or `--url`) reports DOM depth, repeated class sets, repeated icons and text volume. In the paper real sites average depth 10.65 against 5.65 for LLM pages, and models reuse the same icon sets and write about 5.9x less content. Treat flags as a reason to look closer and vary the structure, not as a verdict.
+
+## Learnings from the Internet Misfits cover remake (added 2026-12-06, LIKE 4)
+A code-drawn remake of a glitch-dithered Earth cover (headline, 5x3 cell grid, textured globe) took five versions. The verdicts taught the following.
+
+1. **Name a visual feature by what the user calls it, then study it in the reference.** The user said "red fog, white fog isn't visible", then "clouds of Earth seen from space". Look at zoomed crops of exactly that region before building it. Do not guess from the name.
+2. **Reference clouds in dithered imagery are hard-thresholded masses, not soft haze.** Near two-tone cream against saturated colour, salt-and-pepper edges, short diagonal slashes, thin streaks near the limb. Build them as a threshold of layered noise (large patches + stretched streak noise + 1px and 0.5px grit), not as blended alpha.
+3. **Smooth domain-warped swirls read as marbling.** They got "still horrible". Fine, fragmented, speckled streaks got "Perfect".
+4. **Red haze is a colour overlay that grows toward one limb.** Blend toward the poster's red with strength rising across the disc, then put stripe and stipple textures on top so they show through.
+5. **Texture goes on last.** Apply stripe interlace and stipple dither after haze and clouds so the grit sits on everything.
+6. **Rotated noise leaves wedge artifacts.** Rotating a noise tile fills the corners with a flat colour. Make the tile 1.5x larger and crop the centre.
+7. **Measure text extents, not shapes.** Bounding boxes of headline lines and label (x range, y range) from the reference are fine to measure. Fit the font by stretching a similar neo-grotesque (Inter Bold) to those boxes, and disclose the font is a stand-in.
+8. **Check size after stroke.** Added stroke inflates cap height. Re-measure the render with the same bbox method and adjust.
