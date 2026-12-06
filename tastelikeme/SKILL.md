@@ -105,3 +105,11 @@ Distilled from several code-drawn and hybrid remakes of posters and album covers
 5. Verify every text zone in zoomed crops against the reference before sending. Side-by-side full views miss overlaps and lost words.
 6. Match the reference's quirks, such as a line set upside down, with a tight crop of that zone.
 7. Disclose with every delivery which parts are AI-generated and which are code-drawn, and that layout positions were measured, never traced.
+
+### Flat label-panel remakes (HLR / Marathon panels, liked strength 5)
+1. Code is the right tool for flat graphics: blocks, triangles, type, glyphs, icons.
+2. Measure per region before drawing. Take bounding boxes of the white, blue and dark regions from the reference pixels, and the grey coverage of each pattern region. Eyeballing a zoom misplaced a glyph and a colour strip.
+3. Draw a repeated glyph as one Bezier outline (mirror it if symmetric), then place copies at the measured pitch and scale. Circles plus blocks look boxy.
+4. Tune pattern size and density per region, not once for the whole image. Match the grey fraction.
+5. Look for a squarer free font on the machine before stretching a mono. Stretch text into its measured ink box.
+6. Stack your render under the reference at the same scale and fix every layout drift before sending. Disclose approximate parts (filler label text, logos, pattern phase).
