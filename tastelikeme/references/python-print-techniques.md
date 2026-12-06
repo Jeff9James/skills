@@ -43,10 +43,10 @@ canon repo note `NOTE_fofr_python_posters.md`; this file is the operational chec
 - Do not let the critic polish away raw analog mood: automated checks catch broken geometry,
   the user decides which rough textures stay.
 
-## Glyph/ASCII overlay on photo (learned 2026-12-05, motocross remake v7->v8)
+## Glyph/ASCII overlay on photo (learned from a photo remake)
 
-- A glyph overlay must be bounded by the subject silhouette, never blanket the frame. Jeff on a
-  full-canvas scatter: "the white ascii overlay doesnt match the motorcycle". Build a subject mask
+- A glyph overlay must be bounded by the subject silhouette, never blanket the frame. Review feedback on a
+  full-canvas scatter was that it did not match the subject. Build a subject mask
   (planar background fit from border strips, then color-distance threshold), and start glyph runs
   only where per-cell mask coverage times darkness passes a threshold; far background gets zero.
 - Runs stay short and broken (2-11 glyphs with multi-cell gaps). Unbroken 15+ chains read as
