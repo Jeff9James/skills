@@ -54,3 +54,14 @@ MIT licensed.
 Use when the user gives a rough or one-line brief for any kind of piece (poster, image, video, UI, writing) and you should interview them into a detailed, checkable spec before building. Uses the `tastelikeme spec` command. Inspired by the [blank-page](https://github.com/StewdioAI/stewdio-skills/tree/main/skills/blank-page) skill from StewdioAI/stewdio-skills, generalized beyond motion graphics.
 
 - [`blank-spec/SKILL.md`](blank-spec/SKILL.md)
+
+## finn-x-blender-mcp
+
+Use when the user types /finn-x-blender-mcp or asks to build a 3D animation, Ricks Clips style short, Roblox/Minecraft Blender story, 4K cutaway/x-ray/map/chart shot, UI widget, or Kurzgesagt/Infographics/Stickman coded animation. Builds 4K 3D animations, motion-graphic widgets, Ricks Clips 2.5D/3D story shorts, Roblox/Minecraft Blender stories, and viral code animations using Blender MCP, Three.js/Remotion, and Claude. Not for editing existing footage, writing standalone scripts, one-off image generation, or ordinary chat.
+
+- [`finn-x-blender-mcp/SKILL.md`](finn-x-blender-mcp/SKILL.md) - loader skill.
+- [`finn-x-blender-mcp/FINN-X-BLENDER-MCP.md`](finn-x-blender-mcp/FINN-X-BLENDER-MCP.md) - full router and method.
+- [`finn-x-blender-mcp/guide/`](finn-x-blender-mcp/guide/) - style modules and technique handbook.
+- [`finn-x-blender-mcp/ricks-clips-studio/`](finn-x-blender-mcp/ricks-clips-studio/) - Ricks Clips studio sub-skill.
+
+Install: `npx skills add Jeff9James/skills --skill finn-x-blender-mcp`
