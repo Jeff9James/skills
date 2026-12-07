@@ -113,3 +113,8 @@ Distilled from several code-drawn and hybrid remakes of posters and album covers
 4. Tune pattern size and density per region, not once for the whole image. Match the grey fraction.
 5. Look for a squarer free font on the machine before stretching a mono. Stretch text into its measured ink box.
 6. Stack your render under the reference at the same scale and fix every layout drift before sending. Disclose approximate parts (filler label text, logos, pattern phase).
+
+### Element style pass (per-element zoom before reporting)
+1. List every element in the reference (panels, tags, brackets, wordmarks, icons, textures).
+2. For each element, zoom 4x next to the reference and verify: font type (pixel vs smooth), edge type (stepped vs soft), texture (dither, grain, flat), and stroke weight.
+3. A stacked region compare catches layout, not style. Fix style mismatches element by element before reporting.
