@@ -65,3 +65,20 @@ Use when the user types /finn-x-blender-mcp or asks to build a 3D animation, Ric
 - [`finn-x-blender-mcp/ricks-clips-studio/`](finn-x-blender-mcp/ricks-clips-studio/) - Ricks Clips studio sub-skill.
 
 Install: `npx skills add Jeff9James/skills --skill finn-x-blender-mcp`
+
+## fireship-video-script
+
+Use when asked for a long-form YouTube script (news "code report", "in 100 seconds" explainer, tutorial, listicle) in deadpan Fireship-style dev humor with slang, memes and relatable dev pain. Original jokes only.
+
+- [`fireship-video-script/SKILL.md`](fireship-video-script/SKILL.md) - main skill: format picker, research, cold opens, joke mechanics, self-review pass, output format.
+- [`fireship-video-script/references/style-guide.md`](fireship-video-script/references/style-guide.md) - joke mechanisms, slang, structure, era differences.
+- [`fireship-video-script/references/formats.md`](fireship-video-script/references/formats.md) - beat templates per format.
+- [`fireship-video-script/references/evidence-and-coverage.md`](fireship-video-script/references/evidence-and-coverage.md) - what was and was not reviewed (44 long videos, 13 Shorts).
+
+## fireship-reel-script
+
+Use when asked for a 30-60 second Reel, Short or TikTok script in the same style: bait hook, one real technical idea, pun or twist last line.
+
+- [`fireship-reel-script/SKILL.md`](fireship-reel-script/SKILL.md) - main skill: one-idea rule, hook types, last-line types, self-review pass.
+- [`fireship-reel-script/references/short-patterns.md`](fireship-reel-script/references/short-patterns.md) - five short-form patterns, title formulas, worked example.
+- [`fireship-reel-script/references/evidence-and-coverage.md`](fireship-reel-script/references/evidence-and-coverage.md) - what was and was not reviewed.

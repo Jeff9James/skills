@@ -1,0 +1,8 @@
+{
+  "skill_name": "fireship-reel-script",
+  "evals": [
+    {"id": 1, "prompt": "write a 45 sec reel script explaining what a race condition is. funny dev humor", "expected_output": "110-170 words, hook in sentence 1, one real example, pun or twist last line, ON SCREEN lines", "files": []},
+    {"id": 2, "prompt": "short about the time AWS us-east-1 went down and took half the internet with it", "expected_output": "News blast, absurd fact first, numbers verified or marked, dark flat last line, no call to action", "files": []},
+    {"id": 3, "prompt": "give me 5 git tricks as a tiktok script, meme-y", "expected_output": "Tip list, non-tech or joke bait hook, one command per tip, under 60 seconds", "files": []}
+  ]
+}
