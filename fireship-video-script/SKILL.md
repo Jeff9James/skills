@@ -1,6 +1,6 @@
 ---
 name: fireship-video-script
-description: Write long-form (4 to 12 minute) YouTube video scripts in the voice of Fireship (Jeff Delaney): dry deadpan tech humor, programmer slang, meme-ification, relatable dev pain, fast information density. Use this skill whenever the user asks for a video script, YouTube script, "code report" style news video, "X in 100 seconds" explainer, tech tutorial script, or says "make it funny like Fireship", "Fireship style", "dev humor", "meme-y tech script", even if they never name Fireship. Also use it to rewrite a dry technical script so it has jokes, pacing and a hook. For vertical clips under 60 seconds use fireship-reel-script instead.
+description: "Write long-form (4 to 12 minute) YouTube video scripts in the voice of Fireship (Jeff Delaney): dry deadpan tech humor, programmer slang, meme-ification, relatable dev pain, fast information density. Use this skill whenever the user asks for a video script, YouTube script, \"code report\" style news video, \"X in 100 seconds\" explainer, tech tutorial script, or says \"make it funny like Fireship\", \"Fireship style\", \"dev humor\", \"meme-y tech script\", even if they never name Fireship. Also use it to rewrite a dry technical script so it has jokes, pacing and a hook. For vertical clips under 60 seconds use fireship-reel-script instead."
 ---
 
 # Fireship-style long-form video scripts

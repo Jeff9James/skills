@@ -1,6 +1,6 @@
 ---
 name: fireship-reel-script
-description: Write vertical short-form scripts (YouTube Shorts, Instagram Reels, TikTok, 30-60 seconds) in the voice of Fireship: deadpan dev humor, a bait hook in the first sentence, one real technical idea explained at speed, and a pun or twist as the last line. Use this skill whenever the user asks for a reel script, short script, Shorts idea, TikTok script, "30 second tech explainer", "make a short about X", or wants meme-y programmer humor in a sub-minute format, even if they do not say Fireship. For videos over two minutes use fireship-video-script instead.
+description: "Write vertical short-form scripts (YouTube Shorts, Instagram Reels, TikTok, 30-60 seconds) in the voice of Fireship: deadpan dev humor, a bait hook in the first sentence, one real technical idea explained at speed, and a pun or twist as the last line. Use this skill whenever the user asks for a reel script, short script, Shorts idea, TikTok script, \"30 second tech explainer\", \"make a short about X\", or wants meme-y programmer humor in a sub-minute format, even if they do not say Fireship. For videos over two minutes use fireship-video-script instead."
 ---
 
 # Fireship-style reel scripts
