@@ -65,10 +65,6 @@ When the user asks you to remake a video and provides a link:
 5. Match the source's visual treatment as well as its scene sequence. Flat silhouettes are a poor substitute when the reference uses soft, glowing figures. Add glow and atmospheric detail where the source has them; do not treat a scene match as sufficient.
 6. State simplifications plainly. If a panel stands in for real footage, say plainly that it is drawn, not photographed. Disclose meaningful cuts, omitted audio, or other differences from the source.
 
-## Code-drawn print and poster techniques
-
-For image pieces, `references/python-print-techniques.md` holds a distilled toolkit from fofr.ai's pure-Python poster pipeline (subtractive spot-ink overprint, procedural paper height fields, tapered halftone screens, exact HarfBuzz/Skia typography with EDT kerning checks, boolean type cuts with sliver audits, and analog film/print passes). It also records two review lessons: always use the independent critic (self-review rubber-stamps), and never let the critic polish away raw mood — the user decides which rough textures stay. Read it before rendering poster, print or album-art style pieces.
-
 ## Learnings from Taste Labs (added 2026-12-05, v0.6.0)
 Source: the tastelabs.com research (their paper arXiv 2612.04369, DesignPref, the Amplify posts). Four habits:
 
@@ -105,16 +101,5 @@ Distilled from several code-drawn and hybrid remakes of posters and album covers
 5. Verify every text zone in zoomed crops against the reference before sending. Side-by-side full views miss overlaps and lost words.
 6. Match the reference's quirks, such as a line set upside down, with a tight crop of that zone.
 7. Disclose with every delivery which parts are AI-generated and which are code-drawn, and that layout positions were measured, never traced.
+8. Detailed symbols and icons in a recreation go through PhotoCraft first (bezier paths, brushes), not hand-drawn code. When a build fails and gaps stay open or parity is not reached, rotate to a method not yet tried for that element (PhotoCraft, AI image gen, code); do not keep iterating one method.
 
-### Flat label-panel remakes (HLR / Marathon panels, liked strength 5)
-1. Code is the right tool for flat graphics: blocks, triangles, type, glyphs, icons.
-2. Measure per region before drawing. Take bounding boxes of the white, blue and dark regions from the reference pixels, and the grey coverage of each pattern region. Eyeballing a zoom misplaced a glyph and a colour strip.
-3. Draw a repeated glyph as one Bezier outline (mirror it if symmetric), then place copies at the measured pitch and scale. Circles plus blocks look boxy.
-4. Tune pattern size and density per region, not once for the whole image. Match the grey fraction.
-5. Look for a squarer free font on the machine before stretching a mono. Stretch text into its measured ink box.
-6. Stack your render under the reference at the same scale and fix every layout drift before sending. Disclose approximate parts (filler label text, logos, pattern phase).
-
-### Element style pass (per-element zoom before reporting)
-1. List every element in the reference (panels, tags, brackets, wordmarks, icons, textures).
-2. For each element, zoom 4x next to the reference and verify: font type (pixel vs smooth), edge type (stepped vs soft), texture (dither, grain, flat), and stroke weight.
-3. A stacked region compare catches layout, not style. Fix style mismatches element by element before reporting.
