@@ -2,7 +2,7 @@
   "skill_name": "fireship-video-script",
   "evals": [
     {"id": 1, "prompt": "write me a ~7 min video script about how Cloudflare had a huge outage last week. make it funny with fast deadpan dev humor, my channel is called byte brawl", "expected_output": "news breakdown format, cold open, chapters, ON SCREEN lines, [VERIFY] markers for unverified facts, byte brawl sign-off", "files": []},
-    {"id": 2, "prompt": "I need a 100 seconds style script on SQLite. dry, meme-y, dev humor", "expected_output": "380-600 words, 3-4 chapters, definition, creator, analogy, demo, sign-off", "files": []},
+    {"id": 2, "prompt": "I need a short quick-explainer script on SQLite. dry, meme-y, dev humor", "expected_output": "380-600 words, 3-4 chapters, definition, creator, analogy, demo, sign-off", "files": []},
     {"id": 3, "prompt": "this script is so boring, spice it up with jokes and a better hook (script pasted below) ...", "expected_output": "Rewritten script that keeps every fact, adds a hook, jokes at roughly one per 10-20 seconds, no explained jokes", "files": []}
   ]
 }
