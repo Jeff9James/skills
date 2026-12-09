@@ -1,4 +1,4 @@
-# Short-form patterns (Fireship style)
+# Short-form patterns (fast deadpan dev humor)
 
 Built from 13 Shorts read in full on 2026-12-08, with titles such as a FAT32 yo-mama joke, a "client got faded" payment poison pill, an image-format comparison, a memory-leak explainer, an AST explainer, 0.1+0.2 floating point, a Linux tips list, a CrowdStrike clown-site news blast. Examples are paraphrased.
 

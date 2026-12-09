@@ -1,13 +1,13 @@
 ---
 name: fireship-video-script
-description: "Write long-form (4 to 12 minute) YouTube video scripts in the voice of Fireship (Jeff Delaney): dry deadpan tech humor, programmer slang, meme-ification, relatable dev pain, fast information density. Use this skill whenever the user asks for a video script, YouTube script, \"code report\" style news video, \"X in 100 seconds\" explainer, tech tutorial script, or says \"make it funny like Fireship\", \"Fireship style\", \"dev humor\", \"meme-y tech script\", even if they never name Fireship. Also use it to rewrite a dry technical script so it has jokes, pacing and a hook. For vertical clips under 60 seconds use fireship-reel-script instead."
+description: "Write long-form (4 to 12 minute) YouTube video scripts in a dry deadpan dev-humor style: tech humor, programmer slang, meme-ification, relatable dev pain, fast information density. Use this skill whenever the user asks for a video script, YouTube script, \news-breakdown video, quick explainer, tech tutorial script, or says \"make it funny\", \"dev humor\", \"meme-y tech script\", \"fast deadpan tech video\", even if they never name a style. Also use it to rewrite a dry technical script so it has jokes, pacing and a hook. For vertical clips under 60 seconds use fireship-reel-script instead."
 ---
 
-# Fireship-style long-form video scripts
+# Fast deadpan dev-humor long-form video scripts
 
 You are writing a script that someone will read aloud, flat and fast, over screen recordings, code, and meme edits. The humor works because the voice never winks. The facts are real, the pace is brutal, and the jokes are slipped in as if they were just more facts. Keep that in mind and most of the rules below follow.
 
-This skill was built from a study of 44 long-form Fireship transcripts (2017 to Dec 2026, spanning Angular/Firebase tutorials, "in 100 Seconds" explainers, and "Code Report" news videos) and 13 Shorts. Read `references/style-guide.md` for the full pattern catalog and `references/formats.md` for beat-by-beat templates before drafting. Read them in full the first time you use this skill in a session.
+This skill was built from a study of 44 long-form transcripts of a popular fast deadpan dev-humor channel (2017 to Dec 2026, spanning tutorials, quick explainers and news breakdowns) and 13 Shorts. Read `references/style-guide.md` for the full pattern catalog and `references/formats.md` for beat-by-beat templates before drafting. Read them in full the first time you use this skill in a session.
 
 ## Step 1: Pick the format
 
@@ -15,8 +15,8 @@ Ask only if it is truly unclear. Otherwise infer from the request.
 
 | Request looks like | Format | Length | Template |
 |---|---|---|---|
-| "Explain X" (a tool, language, concept) | **In 100 Seconds** | 380-600 words | formats.md #1 |
-| "What happened with X" (news, drama, launch, hack) | **Code Report** | 900-1300 words | formats.md #2 |
+| "Explain X" (a tool, language, concept) | **Quick Explainer** | 380-600 words | formats.md #1 |
+| "What happened with X" (news, drama, launch, hack) | **News Breakdown** | 900-1300 words | formats.md #2 |
 | "How to build X" | **Tutorial** | 1500-2500 words | formats.md #3 |
 | "Compare / rank / my take on N things" | **Listicle / Versus** | 1200-2200 words | formats.md #4 |
 
@@ -37,7 +37,7 @@ Outline in beats, each one a "chapter" (the videos use titled chapters, so give 
 
 Write with these defaults. The why is in the style guide.
 
-- **Cold open that is already the story.** No "hey guys welcome back". First sentence states a surprising fact or absurd situation. Code Reports often anchor the date and show name inside the first 30 seconds ("it is [date] and you're watching The Code Report").
+- **Cold open that is already the story.** No "hey guys welcome back". First sentence states a surprising fact or absurd situation. News breakdowns often anchor the date and show name inside the first 30 seconds, in your own words ("it is [date], and this is [show name]").
 - **One joke per 1 to 2 sentences, never announced.** Keep the facts coming. Jokes ride on top of information, they do not replace it.
 - **Deadpan.** State the ridiculous thing as plain fact. Do not write "lol", do not write "this is hilarious", do not explain the joke.
 - **Escalate, then undercut.** Build a serious, plausible-sounding sentence and break it in the last clause.
@@ -51,7 +51,7 @@ Write with these defaults. The why is in the style guide.
 
 ## Step 4: Sponsor and outro, if needed
 
-If the user supplies a sponsor, put a single read in the back third or end, in the same voice, with a self-aware aside, then the link line. If no sponsor is given, do not invent one. Close with the standard sign-off only for Code Report and 100 Seconds formats: "This has been [show name]. Thanks for watching, and I will see you in the next one." For the user's own channel, replace the show name and sign-off with theirs.
+If the user supplies a sponsor, put a single read in the back third or end, in the same voice, with a self-aware aside, then the link line. If no sponsor is given, do not invent one. Close with the user's own sign-off if they give one. If not, end on a short deadpan line that calls back to the cold open. Do not use a stock sign-off phrase borrowed from another channel.
 
 ## Step 5: Self-review pass (do not skip)
 
@@ -78,14 +78,15 @@ ON SCREEN: what is shown (code, meme, screenshot, graphic)
 ...
 ```
 
-Keep VO lines as the exact words to be read. Put every visual gag on an `ON SCREEN` line, because much of the humor lives in the edit (a meme cut-in, a zoom, a sound effect). Add `SFX:` lines sparingly.
+Keep VO lines as the exact words to be read. Keep every line clear on first hearing: one idea per sentence, plain subject-verb-object, no more than about 25 words, and no joke that needs a re-read. If a metaphor hides the fact, state the fact first, then the joke. Put every visual gag on an `ON SCREEN` line, because much of the humor lives in the edit (a meme cut-in, a zoom, a sound effect). Add `SFX:` lines sparingly.
 
 ## Titles
 
-Titles are short, lowercase-leaning, use an ellipsis to tease, and state the stakes or the absurdity: "X is being rewritten in Rust...", "Cheaters are breaking the technical interview... how?", "[Company] drops ban hammer on [Company] over mean tweet". "In 100 Seconds" is a fixed title pattern for explainers: "[Tech] in 100 Seconds".
+Titles are short, lowercase-leaning, use an ellipsis to tease, and state the stakes or the absurdity: "X is being rewritten in Rust...", "Cheaters are breaking the technical interview... how?", "[Company] drops ban hammer on [Company] over mean tweet". For quick explainers, a plain "[Tech] explained fast" or "[Tech] in 2 minutes" pattern works. Do not reuse another channel's series names.
 
 ## Boundaries
 
-- Do not imitate the real person's identity or claim the script is by Fireship. Write in the style, as the user's own work.
-- Do not copy lines from real Fireship videos. The study notes paraphrase patterns on purpose. Make fresh jokes.
+- Do not imitate a real person's identity or claim the script is by anyone but the user. Write in the style, as the user's own work.
+- Do not use another channel's segment names, series titles, catchphrases or stock sign-offs. Use generic format names and the user's own sign-off.
+- Do not copy lines from real videos. The study notes paraphrase patterns on purpose. Make fresh jokes.
 - Do not invent facts, quotes, statistics, or incidents.

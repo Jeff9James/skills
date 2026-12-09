@@ -1,12 +1,12 @@
 # Format templates
 
 ## Contents
-1. In 100 Seconds
-2. Code Report
+1. Quick Explainer
+2. News Breakdown
 3. Tutorial
 4. Listicle / Versus
 
-## 1. In 100 Seconds (380-600 words, 3-4 chapters)
+## 1. Quick Explainer (380-600 words, 3-4 chapters)
 
 ```
 [CHAPTER 1: What is X]
@@ -18,22 +18,22 @@ ON SCREEN: diagram or animation of the concept.
 [CHAPTER 3: quick demo]
 VO: "To get started, install X then create Y." Walk through 3 to 5 commands or snippets, one line of narration each.
 [CHAPTER 4: where it goes next]
-VO: Pitch the deeper video or tool, one joke, sign-off: "This has been X in 100 Seconds. If you want to go deeper, [call to action]. Thanks for watching, and I will see you in the next one."
+VO: Pitch the deeper video or tool, one joke, closer: your own sign-off (the user's, or a short deadpan callback line), plus a call to action if the user wants one.
 ```
 Joke budget: 3 to 5 jokes. Facts dominate.
 
-## 2. Code Report (900-1300 words, 4-6 chapters)
+## 2. News Breakdown (900-1300 words, 4-6 chapters)
 
 ```
 COLD OPEN (0-20s): absurd real-world scene that sets up the topic. Often a "while you were doing [relatable thing]" frame.
-ANCHOR: "It is [date] and you're watching The Code Report." (use the user's show name)
+ANCHOR: a date plus show-name line in your own words, such as "It is [date], and this is [show name]." (use the user's show name)
 [CHAPTER 1: setup] Who/what. Stakes in two sentences.
 [CHAPTER 2: the incident] Chronological steps, each with one concrete number.
 [CHAPTER 3: it gets worse] The twist, a second incident, or the irony.
 [CHAPTER 4: history or context] A short aside tying it to something older, with a pop-culture graft.
 [CHAPTER 5: takeaway] What a developer should actually do. Plainly stated.
 SPONSOR (if supplied): in voice, 2 to 4 sentences.
-OUTRO: callback to the cold-open joke, then sign-off.
+OUTRO: callback to the cold-open joke, then the user's sign-off if they gave one.
 ```
 Joke budget: roughly 1 per 20 seconds. Dark extrapolation near the end.
 

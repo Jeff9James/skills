@@ -68,7 +68,7 @@ Install: `npx skills add Jeff9James/skills --skill finn-x-blender-mcp`
 
 ## fireship-video-script
 
-Use when asked for a long-form YouTube script (news "code report", "in 100 seconds" explainer, tutorial, listicle) in deadpan Fireship-style dev humor with slang, memes and relatable dev pain. Original jokes only.
+Use when asked for a long-form YouTube script (news breakdown, quick explainer, tutorial, listicle) in fast deadpan dev humor with slang, memes and relatable dev pain. Original jokes only.
 
 - [`fireship-video-script/SKILL.md`](fireship-video-script/SKILL.md) - main skill: format picker, research, cold opens, joke mechanics, self-review pass, output format.
 - [`fireship-video-script/references/style-guide.md`](fireship-video-script/references/style-guide.md) - joke mechanisms, slang, structure, era differences.

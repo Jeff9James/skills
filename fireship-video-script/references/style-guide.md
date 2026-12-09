@@ -1,4 +1,4 @@
-# Fireship style guide (long-form)
+# Style guide (long-form fast deadpan dev humor)
 
 Built from 44 long-form transcripts and 13 Shorts read in full on 2026-12-08. Examples below are paraphrases of patterns, not quotes. Make new jokes.
 
@@ -50,24 +50,24 @@ Use slang sparingly. One or two terms per paragraph is the density. The base voi
 Sentence habits:
 - Short declaratives, then one long run-on that lists things.
 - "Now" and "but" as pivots at the start of sentences.
-- "In today's video we'll..." is for tutorials and Code Reports, one time, early.
-- "Thanks for watching and I will see you in the next one" as a closing in news and explainer videos.
+- "In today's video we'll..." is for tutorials and news breakdowns, one time, early.
+- A short, plain closing line. Use the user's own sign-off, not another channel's stock phrase.
 - Colons are rare. Em dashes are rare. Commas and periods carry the rhythm.
 
 ## 4. Structure habits
 
-- Chapters, each with a short title. A 100-Seconds video has 3 to 4. A Code Report has 4 to 6. Include them in the script as headings.
+- Chapters, each with a short title. A quick explainer has 3 to 4. A news breakdown has 4 to 6. Include them in the script as headings.
 - Beat length: 150 to 250 words.
 - Every chapter ends on a turn: a joke, a question, or the next fact that raises stakes.
-- Code Report anatomy: absurd cold open, date + show name anchor, background in two sentences, the incident told in chronological steps, the "but it gets worse" turn, a historical or ironic aside, the real takeaway, sponsor, outro, one last joke.
-- In 100 Seconds anatomy: one-sentence definition, who made it and when, the problem it solves, the core concept with an analogy, a quick demo walk-through in code, the pitch for a deeper video, sign-off.
+- News breakdown anatomy: absurd cold open, date + show name anchor, background in two sentences, the incident told in chronological steps, the "but it gets worse" turn, a historical or ironic aside, the real takeaway, sponsor, outro, one last joke.
+- Quick explainer anatomy: one-sentence definition, who made it and when, the problem it solves, the core concept with an analogy, a quick demo walk-through in code, the pitch for a deeper video, closer.
 - Tutorials: "what we're building" first, then straight into code. Short sentences that narrate actions ("run npm install", "then we hook into").
 
 ## 5. Era differences (study showed a clear drift)
 
 - **2017 to 2018 (Angular Firebase era):** polite tutorial voice, "like and subscribe", pro-membership pitches, little humor. Do not use this voice for jokes.
-- **2019 to 2022:** the voice sharpens. "Code This, Not That", "100 Seconds", meme edits begin. Humor is dry and mostly in asides.
-- **2023 onward (Code Report, Shorts):** full style. Dense jokes, news cadence, dystopian extrapolations, sponsor reads folded into the voice.
+- **2019 to 2022:** the voice sharpens. series formats and meme edits begin. Humor is dry and mostly in asides.
+- **2023 onward (news breakdowns, Shorts):** full style. Dense jokes, news cadence, dystopian extrapolations, sponsor reads folded into the voice.
 - **2025 to 2026:** AI agents, vibe coding, security incidents, and "rewritten in Rust" are the dominant subjects. Sponsors (code review tools, hosting) are read in a straight voice at the end.
 
 Default to the 2023+ voice unless the user asks for a tutorial.

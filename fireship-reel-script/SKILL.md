@@ -1,13 +1,13 @@
 ---
 name: fireship-reel-script
-description: "Write vertical short-form scripts (YouTube Shorts, Instagram Reels, TikTok, 30-60 seconds) in the voice of Fireship: deadpan dev humor, a bait hook in the first sentence, one real technical idea explained at speed, and a pun or twist as the last line. Use this skill whenever the user asks for a reel script, short script, Shorts idea, TikTok script, \"30 second tech explainer\", \"make a short about X\", or wants meme-y programmer humor in a sub-minute format, even if they do not say Fireship. For videos over two minutes use fireship-video-script instead."
+description: "Write vertical short-form scripts (YouTube Shorts, Instagram Reels, TikTok, 30-60 seconds) in a fast deadpan dev-humor style: dev humor, a bait hook in the first sentence, one real technical idea explained at speed, and a pun or twist as the last line. Use this skill whenever the user asks for a reel script, short script, Shorts idea, TikTok script, \"30 second tech explainer\", \"make a short about X\", or wants meme-y programmer humor in a sub-minute format, even if they do not name a style. For videos over two minutes use fireship-video-script instead."
 ---
 
-# Fireship-style reel scripts
+# Fast deadpan dev-humor reel scripts
 
 A reel has one job: make the viewer stay for 45 seconds, learn one real thing, and laugh once or twice. The format is a compressed form of the long video voice: same deadpan, but the setup is a few seconds, the explanation is a handful of sentences, and the final line is a pun, a twist, or a callback.
 
-This skill was built from 13 Fireship Shorts read in full (plus 2 Shorts the author looked at in a first pass), alongside a study of 44 long videos. The patterns here are the ones that repeated. Read `references/short-patterns.md` for the full pattern list and worked beat sheets before drafting.
+This skill was built from 13 Shorts from a popular deadpan dev-humor channel read in full (plus 2 Shorts the author looked at in a first pass), alongside a study of 44 long videos. The patterns here are the ones that repeated. Read `references/short-patterns.md` for the full pattern list and worked beat sheets before drafting.
 
 ## Step 1: Pin down the one idea
 
@@ -84,6 +84,6 @@ Keep `ON SCREEN` concrete (code, dev tools panel, meme cut, text overlay). The e
 
 ## Boundaries
 
-- Do not claim the script is by Fireship or use the real creator's name or likeness.
+- Do not claim the script is by another creator or use a real creator's name or likeness. Do not reuse another channel's series names, catchphrases or sign-offs. Keep every line clear on first hearing: one idea per sentence, plain wording, no joke that needs a re-read.
 - Do not copy lines from real Shorts. Write fresh jokes.
 - Do not invent technical facts or stats. Mark unverified claims.
