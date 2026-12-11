@@ -10,6 +10,15 @@ You turn the user's saved references into a taste loop. The CLI stores and retri
 Run it as: `tastelikeme --json --non-interactive <command>`
 If it is not installed: `uvx --from git+https://github.com/Unselfisheologism/tastelikeme tastelikeme --json --non-interactive <command>`
 
+## Where the store lives (read this first)
+
+The store is the ledger: canon, verdicts, gaps, steps, generations. A store created in a scratch directory is not the canon, and a verdict written there never reaches the rubric or the critic.
+
+1. **Open the existing store; do not start a new one for real work.** When the work belongs to a canon that already exists (a private repo, a shared directory), check it out and point every command at it: `git clone <canon repo> ~/tastelikeme-canon`, then `tastelikeme --home ~/tastelikeme-canon/store ...`. The CLI also finds a canon by itself at `$TASTELIKEME_CANON`, `~/tastelikeme-canon`, `~/work/tastelikeme-canon` or `~/canon`.
+2. `init` refuses to start a second store while a canon exists on the machine. `--allow-new-store` is the only way past that check, and it is for a genuinely new canon, not for a scratch copy.
+3. `status` reports `root`, `store_source` and `is_canon`. If `is_canon` is false while `canon_store` is set, stop and fix the path before writing anything.
+4. A store under `/tmp` is scratch. Fine for trying the CLI, never for a round whose verdicts belong to the user's canon.
+
 ## Principles (the author's design, 2026-11-17)
 
 1. **CLI, not MCP.** Every agent can run shell commands. Humans get interactive prompts. You use flags and `--json`.
@@ -25,7 +34,7 @@ If it is not installed: `uvx --from git+https://github.com/Unselfisheologism/tas
 
 ## Setup
 
-1. `init` once. Set the cadence with `config --set cadence=<3d|weekly|off>`.
+1. `init` once, for a new canon only (see Where the store lives). Set the cadence with `config --set cadence=<3d|weekly|off>`.
 2. `ingest <pinterest-export|folder|arena|x-export|pinterest> <target>`. For Pinterest use `pinterest-export` with the data export zip (Settings, Privacy and data, Request your data).
 3. `prompt` returns undescribed items and a creative-director prompt. Look at each item and describe subject, palette, composition, mood and why it works. Save with `describe --stdin` (JSON lines `{"id","description"}`).
 4. `canon` shows the emergent clusters. Optionally `label <cluster> "<name>"`.
@@ -103,6 +112,14 @@ Distilled from several code-drawn and hybrid remakes of posters and album covers
 7. Disclose with every delivery which parts are AI-generated and which are code-drawn, and that layout positions were measured, never traced.
 8. **Medium rotation is a rule, not a preference.** A gap that survives two passes on the same medium forces a switch to a medium not yet tried for that region: code-to-image, PhotoCraft, or AI image gen. Log every pass with its region and medium (`gap add --region "headline words" --medium code`). The CLI counts passes per region, refuses a third pass on the same medium, refuses `--with-open-gaps` while a medium is still untried there, and writes the switch into the step log so the next pass starts on the new medium. Do not re-tweak the same code-drawn element a third time. PhotoCraft is one valid medium among these, never a default for any kind of element.
 
+### Measure tone before geometry (shaded and photographic elements)
+1. When the user says an element is the wrong size or position, fit its silhouette before touching the size: an ellipse fit to its edge where it borders two different neighbours, cross-checked against the layout rules it sits between. On a sphere called "smaller, sitting left, diagonal terminator", the fitted silhouette already matched within 2 px; the real failure was tone, and resizing would have made it wrong in a new way.
+2. An object that merges with the background reads as smaller and offset, not as missing. Raise its dark side to the reference's own dark tone (measured, never guessed) and give it the thin rim the reference has; the same geometry then reads at the right size and position.
+3. Fit tone across an edge, not with one patch mean: align rows on each row's 50% crossing, take the median value against the offset from that crossing, then fit a curve to it (two exponentials on the lit side, one exponential tail on the dark side). A single mean cannot reproduce a terminator's shape, and a Lambert-style hotspot reads as an airbrushed crescent next to a print.
+4. "Remove the bright square" usually means "match that element's tone". If the reference has the element at a measured mean with grain and yours sits near white and flat, matching mean and grain removes the read. Deleting the element diverges from the reference.
+5. Compare texture at several scales, not one standard deviation: the spread of a patch minus a blur at 1.2, 2.5, 5 and 10 px separates fine grain from coarse blotches so each can be tuned. A compressed reference JPEG inflates its fine-scale energy; do not chase that part.
+6. A code-drawn plate can take the PhotoCraft noise pass and be laid back under its own coverage mask. The grain then matches the paper's, and the pass counts as the medium rotation for that region instead of a third pass in code.
+7. Guard every regional pass with a coverage mask and a pixel diff that must show zero changed pixels outside it, and state that in the ledger.
 
 ### Measure the reference itself, per column
 1. When the user supplies a reference image, the reference is the spec. Percentage positions from a written brief are a starting point at best; on a 736x1041 poster the brief's percentages put the horizon and the copy off the reference's own ink. Measure the reference at its native size before the first build.
