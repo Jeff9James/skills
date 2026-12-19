@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Technical poster - template</title>
+<!-- When publishing a single file, paste tokens.css into this <style> instead of linking it. -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+  html, body { margin: 0; background: #111; }
+  .poster { width: 1080px; height: 1350px; background: var(--bh-paper-cool); color: var(--bh-poster-ink); }
+
+  /* corner metadata: 3 slots top, same 3 slots bottom (mirrored). Line 2 is indented ~2.5em. */
+  .meta { position: absolute; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 36px; }
+  .meta.top { top: 40px; } .meta.bottom { bottom: 40px; }
+  .meta > div { white-space: pre; }
+  .meta .l2 { display: block; padding-left: 2.6em; }
+  .meta .mid { text-align: left; } .meta .r { text-align: left; }
+
+  .tag   { position: absolute; left: 36px; top: 238px; }
+  .title { position: absolute; left: 36px; top: 306px; width: 640px; margin: 0; }
+
+  /* three staggered small columns - different tops, ragged widths: never a tidy 3-col grid */
+  .col { position: absolute; width: 168px; }
+  .col.a { left: 292px; top: 748px; }
+  .col.b { left: 502px; top: 748px; }
+  .col.c { left: 728px; top: 928px; width: 250px; }
+
+  /* dot markers (3x3 plot points at left) */
+  .pts { position: absolute; left: 40px; top: 750px; }
+  .pts i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #5b5a57; }
+
+  /* engraved diagram, cropped by the right edge on purpose */
+  .engrave { position: absolute; right: -150px; top: 232px; width: 560px; height: 560px; }
+</style>
+</head>
+<body>
+<main class="poster bh-canvas">
+  <div class="bh-dotfield"></div>
+
+  <!-- engraved globe: dashed hairlines + construction rectangle + tiny letter labels -->
+  <svg class="engrave" viewBox="0 0 560 560" fill="none" stroke="#3a3936" stroke-width="1.1" stroke-dasharray="5 4" aria-hidden="true">
+    <circle cx="280" cy="280" r="270"/>
+    <ellipse cx="280" cy="280" rx="190" ry="270"/><ellipse cx="280" cy="280" rx="110" ry="270"/>
+    <ellipse cx="280" cy="280" rx="40" ry="270"/>
+    <path d="M14 200 Q280 150 546 200"/><path d="M10 280 Q280 250 550 280"/><path d="M14 360 Q280 330 546 360"/>
+    <path d="M40 130 Q280 80 520 130"/><path d="M40 430 Q280 400 520 430"/>
+    <g stroke-dasharray="none" stroke-width="1.3">
+      <path d="M140 150 L420 150 L420 400 L140 400 Z"/><path d="M140 400 L420 150" stroke-dasharray="3 3"/>
+    </g>
+    <g fill="#3a3936" stroke="none" font-family="IBM Plex Mono, monospace" font-size="11">
+      <text x="128" y="146">C</text><text x="428" y="146">A'</text><text x="128" y="418">D</text><text x="300" y="262">B</text>
+    </g>
+  </svg>
+
+  <div class="meta top bh-micro">
+    <div>BRASS HANDS<span class="l2">STUDIO</span></div>
+    <div class="mid">POSTER<span class="l2">NO. 004</span></div>
+    <div class="r">FIELD OPS<span class="l2">NEW YORK</span></div>
+  </div>
+
+  <div class="tag bh-tag">[004]</div>
+  <h1 class="title bh-hero-mono">Industrial systems, built for field conditions</h1>
+
+  <div class="pts"><i style="left:0;top:0"></i><i style="left:60px;top:0"></i><i style="left:122px;top:0"></i>
+    <i style="left:0;top:60px"></i><i style="left:60px;top:60px"></i><i style="left:122px;top:60px"></i>
+    <i style="left:0;top:122px"></i><i style="left:60px;top:122px"></i><i style="left:122px;top:122px"></i></div>
+
+  <p class="col a bh-body-mono">We design the identity and build the systems behind it. Every mark is tested in production.</p>
+  <p class="col b bh-body-mono">Independent modular elements align, reach a threshold, and form one resilient structure.</p>
+  <p class="col c bh-body-mono">The open-source toolkit behind the work is documented. The launch kit is in development.</p>
+
+  <div class="meta bottom bh-micro">
+    <div>BRASS HANDS<span class="l2">STUDIO</span></div>
+    <div class="mid">POSTER<span class="l2">NO. 004</span></div>
+    <div class="r">FIELD OPS<span class="l2">NEW YORK</span></div>
+  </div>
+
+  <div class="bh-grain" style="--grain:.09"></div>
+</main>
+</body>
+</html>

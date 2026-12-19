@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Collage + dark card - template</title>
+<!-- When publishing a single file, paste tokens.css into this <style> and inline the PNGs as data: URIs. -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=IBM+Plex+Mono:wght@400&family=Newsreader:wght@400&display=swap">
+<style>
+  html, body { margin: 0; background: #111; }
+  .tile { width: 1080px; height: 1080px; background: var(--bh-bone); }
+
+  /* 1. character field: full-bleed, behind everything */
+  .field { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+
+  /* 2. fragments. Positions are loose - the cards cover and crop them. Bleed off >= 2 edges. */
+  .coral  { left: 806px; top: -6px; width: 300px; height: 420px; background: var(--bh-coral); }
+  .coral .bh-hero-serif { position: absolute; left: 14px; top: 8px; width: 420px; color: #EBD9C4;
+                          font-size: 64px; line-height: 1.02; }          /* text overruns its panel and is cut */
+  .glitch { left: -6px; top: 232px; width: 258px; height: 322px;
+            background: linear-gradient(90deg,#5f9aa6 0 38%,#8d8f93 38% 62%,#a98ad0 62% 100%); }
+  .glitch::after { content:""; position:absolute; left: 20%; top: 30%; width: 44%; height: 50%; border-radius: 50%;
+                   background: #b78fdc; mix-blend-mode: multiply; opacity:.7; }
+  .strip  { left: -6px; top: 452px; width: 220px; height: 34px; background: linear-gradient(#8e9aa0,#4d5558); }
+  .mount  { left: 744px; top: 595px; width: 342px; height: 176px;
+            background: linear-gradient(180deg,#7ea0b4 0 45%,#c7cfd2 45% 60%,#6d7b86 60% 100%); }
+  .code   { left: 80px; top: 668px; width: 262px; height: 184px; background: var(--bh-sky-dust); color: #16313f; padding: 12px; }
+  .code pre { margin: 0; font: 400 11px/1.35 var(--bh-mono); white-space: pre; }
+  .flower { left: 770px; top: 790px; width: 230px; height: 300px; background: var(--bh-olive-black); }
+  .flower img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+
+  /* 3. the dark card - the single focal object. Covers ~45% of the tile. */
+  .card { left: 230px; top: 112px; width: 560px; height: 840px; background: var(--bh-warm-black); color: var(--bh-card-white);
+          box-sizing: border-box; padding: 44px 36px; }      /* headline + body FLOW so a wider fallback font cannot collide */
+  .card h1 { margin: 0; font-size: 76px; }
+  .card p  { margin: 30px 0 0; width: 420px; color: var(--bh-soft-gray); font-size: 18px; position: relative; z-index: 2; }
+  .card .creature { position: absolute; right: -14px; bottom: 18px; width: 430px; opacity: .85; }
+  .card .bh-cta { position: absolute; left: 36px; bottom: 40px; font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="tile bh-canvas">
+  <img class="field" src="sample-terrain.png" alt="">
+
+  <div class="bh-panel coral"><div class="bh-hero-serif">Build the system, then let the system build more. Fewer hands on the lever, longer reach on the line.</div></div>
+  <div class="bh-panel glitch"></div>
+  <div class="bh-panel strip"></div>
+  <div class="bh-panel mount"></div>
+  <div class="bh-panel code bh-scan"><pre>function k(e, t, n) {
+  var i, o, a, l = {};
+  for (a in t)
+    "key" == a ? i = t[a] : "ref" == a ? o = t[a]
+  if (arguments.length &gt; 2 &amp;&amp; (l.childr</pre></div>
+  <div class="bh-panel flower"><img src="sample-dots.png" alt=""></div>
+
+  <section class="bh-panel card">
+    <h1 class="bh-hero-grotesk">For operators pushing past the obvious.</h1>
+    <p class="bh-body">One sentence on the mechanism: how the system coordinates the work from idea to production.</p>
+    <img class="creature" src="sample-binary.png" alt="">
+    <span class="bh-cta">Sign up</span>
+  </section>
+
+  <div class="bh-grain" style="--grain:.2"></div>
+</main>
+</body>
+</html>
