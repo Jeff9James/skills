@@ -11,11 +11,11 @@ verifying canvas renders headlessly.
 - [`canvas-art-pipelines/SKILL.md`](canvas-art-pipelines/SKILL.md) — main skill: paint-in-draw rule for WEBGL, headless pixel verification, CDN/file:// pitfalls.
 - [`canvas-art-pipelines/references/p5-brush.md`](canvas-art-pipelines/references/p5-brush.md) — verified p5.brush quirks (large-circle crash, broken custom vector fields, prefix rules) and a known-good scene recipe.
 
-## brass-hands-style
+## Jeff9James Image-making taste
 
-The Brass Hands house visual style - warm paper grounds, ASCII / binary / dot-matrix / halftone textures, cropped collage fragments, instrument-style metadata, one hot accent colour, grotesk + serif + mono type. Use this skill whenever the user asks for ANY image, poster, social tile, announcement graphic, hero or landing visual, slide deck, pitch deck, brand board, cover, case-study image, one-pager or UI / product shot - especially for AI, robotics, defense, industrial, deep-tech, developer-tool or research brands - or says "in my style", "our style", "Brass Hands style", "the usual look", even if they never name the style. Also use it to critique or restyle an existing visual so it matches. Do not use it for photo-realistic scenes, children's or playful illustration, or when the user names a different style.
+The Jeff9James Image-making taste house visual style - warm paper grounds, ASCII / binary / dot-matrix / halftone textures, cropped collage fragments, instrument-style metadata, one hot accent colour, grotesk + serif + mono type. Use this skill whenever the user asks for ANY image, poster, social tile, announcement graphic, hero or landing visual, slide deck, pitch deck, brand board, cover, case-study image, one-pager or UI / product shot - especially for AI, robotics, defense, industrial, deep-tech, developer-tool or research brands - or says "in my style", "our style", "Jeff9James Image-making taste style", "the usual look", even if they never name the style. Also use it to critique or restyle an existing visual so it matches. Do not use it for photo-realistic scenes, children's or playful illustration, or when the user names a different style.
 
-- [`brass-hands-style/`](brass-hands-style/)
+- [`Jeff9James Image-making taste/`](Jeff9James%20Image-making%20taste/)
 
 ## thribb-video
 

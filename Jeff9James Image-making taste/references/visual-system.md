@@ -101,7 +101,7 @@ Invent plausible values; never leave them as obvious lorem ipsum.
 ## Known gaps (update when you add references)
 - Built from 8 reference images. Palette is measured; **font identities are visual guesses** - swap in
   the studio's exact fonts in `tokens.json` / `tokens.css` once known.
-- The site brasshands.com carries more imagery than could be read when this skill was written (only its
+- The source site carries more imagery than could be read when this skill was written (only its
   copy and structure were available). Add 10-20 more stills to `references/` and re-derive rules marked
   "estimated" (e.g. `inspect-overlay.yellow`).
 - No motion rules yet (site has video). When added: slow, mechanical, stepped (12-15 fps feel), no easing bounce.

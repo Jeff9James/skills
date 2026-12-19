@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bitmap_fx.py - texture generators for the Brass Hands visual style.
+bitmap_fx.py - texture generators for the Jeff9James Image-making taste visual style.
 Needs only Pillow + numpy.
 
   dots     image -> dot-matrix / halftone (PNG or SVG). The "bitmap flower" look.

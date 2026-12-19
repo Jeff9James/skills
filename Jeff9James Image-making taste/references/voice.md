@@ -23,7 +23,7 @@ The words are part of the image. They sound like a calm field report, not an ad.
 ## Body formula
 `[Product] coordinates [A], [B] and [C] to move [work] from [start] to [end].`
 
-## Studio voice (from brasshands.com)
+## Studio voice (from the source site)
 `Design for the new industrial age` - `Status: Deployed in sector` - `AI / Robotics / Defense / Industry` -
 `Field operation: Active` - `ENGAGE DESIGN OPS` (CTA).
 CTAs are imperative and operational (`Engage design ops`, `Request access`, `Sign up`), never cute.
@@ -46,4 +46,4 @@ Never ship lorem ipsum; invent plausible values.
 
 ## Never put in a piece
 Real people's names or likenesses, third-party trademarks, quotes from the reference images. Use the
-client's own name and copy; if none supplied, use `[CLIENT]` or `BRASS HANDS`.
+client's own name and copy; if none supplied, use `[CLIENT]` or `Jeff9James Image-making taste`.
