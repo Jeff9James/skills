@@ -88,3 +88,13 @@ Use when asked for a 30-60 second Reel, Short or TikTok script in the same style
 - [`fireship-reel-script/SKILL.md`](fireship-reel-script/SKILL.md) - main skill: one-idea rule, hook types, last-line types, self-review pass.
 - [`fireship-reel-script/references/short-patterns.md`](fireship-reel-script/references/short-patterns.md) - five short-form patterns, title formulas, worked example.
 - [`fireship-reel-script/references/evidence-and-coverage.md`](fireship-reel-script/references/evidence-and-coverage.md) - what was and was not reviewed.
+
+## product-design-psychology
+
+Use when asked to apply design psychology to an interface, to audit a screen, app or launcher for perceptual, cognitive and motivational failures, or to explain why a design that "looks fine" still loses users. Turns all 41 chapters of Wouter de Bres's [Product Design Psychology](https://productdesignpsychology.com/) into checkable findings: what to look for, and the change to make. Every principle keeps its chapter number and URL. Written for refactoring, so each check produces a count, a measurement or a line of code rather than an opinion.
+
+- [`product-design-psychology/SKILL.md`](product-design-psychology/SKILL.md) - main skill: the seven steps, the four gates, all 41 principles by part.
+- [`product-design-psychology/references/launcher-audit.md`](product-design-psychology/references/launcher-audit.md) - audit recipes with commands: option counts, stray rows, terminology groups, spacing scale, touch targets, hidden gestures, empty states, interruptions.
+- [`product-design-psychology/references/coverage.md`](product-design-psychology/references/coverage.md) - what was read (all 41 chapters, from the site's sitemap) and what was not.
+
+Install: `npx skills add Jeff9James/skills --skill product-design-psychology`
