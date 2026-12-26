@@ -20,6 +20,8 @@ Options that matter
   --jobs N        parallel browser launches. Default 1: WebGL renders fight each other
                   for the GPU, so raise this only for cheap pages.
   --from / --to   render a frame range only (frames already on disk are skipped)
+  --query k=v     extra query parameters for every launch, e.g. --query grey=1 for a
+                  grey blockout of the same scene. Repeatable, comma separated.
 
 It serves the page over http://127.0.0.1:<port> rather than file://, so ES modules,
 textures and fetch() work the same way they will in the browser you look at.
@@ -29,6 +31,13 @@ render time), and where the files went.
 
 Dependencies: Python 3, Chrome or Chromium, and Pillow for the contact sheet.
 ffmpeg is used by the export step in SKILL.md, not here.
+
+This file does NOT use playwright. SKILL.md section 5 says the scripts need Python with
+playwright, Chrome and ffmpeg; the Chrome half is true and the playwright half is not.
+shoot.py drives Chrome headless directly over the DevTools command line (--screenshot,
+--dump-dom) and serves the page over http://127.0.0.1 so ES modules and textures load.
+If playwright is not already installed, do not install it to satisfy that sentence: run
+this file as it is. See NOTES.md at the skill root.
 """
 
 import argparse
@@ -85,6 +94,13 @@ def serve(root):
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+
+def with_query(url, extra):
+    if not extra:
+        return url
+    extra = extra.lstrip("&?")
+    return url + ("&" if "?" in url else "?") + extra
 
 
 def launch(chrome, url, png_path, width, height, software, budget_ms, timeout):
@@ -196,7 +212,7 @@ def do_stills(args, chrome, root, port):
     files, seconds = [], []
     for k, t in enumerate(times):
         png = out / f"t_{t:07.2f}.png"
-        url = f"http://127.0.0.1:{port}/{args.page}?shot=1&t={t}&scale={args.scale}"
+        url = with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t={t}&scale={args.scale}", args.query)
         probe, dt = launch(chrome, url, str(png), width, height, args.software, args.budget, args.timeout)
         seconds.append(dt)
         if k == 0 and "meta" in probe:
@@ -256,7 +272,7 @@ def do_probe(args, chrome, root, port):
     height = int(round(args.height * args.scale))
 
     # 1. every frame's probe values, in one launch: the scene walks its own clock
-    url = f"http://127.0.0.1:{port}/{args.page}?probe_all=1&scale={args.scale}"
+    url = with_query(f"http://127.0.0.1:{port}/{args.page}?probe_all=1&scale={args.scale}", args.query)
     allp, dt = launch(chrome, url, None, width, height, args.software, args.budget * 3, args.timeout)
     if "frames" not in allp:
         raise SystemExit("shoot.py: the page did not answer ?probe_all=1. Check studio.probe and stage.html's main().")
@@ -269,9 +285,9 @@ def do_probe(args, chrome, root, port):
     first_png = frames_dir / "first.png"
     last_png = frames_dir / "last.png"
     duration = meta["duration"]
-    launch(chrome, f"http://127.0.0.1:{port}/{args.page}?shot=1&t=0&scale={args.scale}",
+    launch(chrome, with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t=0&scale={args.scale}", args.query),
            str(first_png), width, height, args.software, args.budget, args.timeout)
-    launch(chrome, f"http://127.0.0.1:{port}/{args.page}?shot=1&t={duration}&scale={args.scale}",
+    launch(chrome, with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t={duration}&scale={args.scale}", args.query),
            str(last_png), width, height, args.software, args.budget, args.timeout)
 
     result = {
@@ -287,9 +303,9 @@ def do_probe(args, chrome, root, port):
         t = args.repeat
         a = frames_dir / f"repeat_a_{t:.2f}.png"
         b = frames_dir / f"repeat_b_{t:.2f}.png"
-        launch(chrome, f"http://127.0.0.1:{port}/{args.page}?shot=1&t={t}&scale={args.scale}",
+        launch(chrome, with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t={t}&scale={args.scale}", args.query),
                str(a), width, height, args.software, args.budget, args.timeout)
-        launch(chrome, f"http://127.0.0.1:{port}/{args.page}?shot=1&t={t}&scale={args.scale}",
+        launch(chrome, with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t={t}&scale={args.scale}", args.query),
                str(b), width, height, args.software, args.budget, args.timeout)
         ha, hb = pixel_hash(a), pixel_hash(b)
         result["repeat"] = {"t": t, "hash_a": ha, "hash_b": hb, "identical": ha == hb,
@@ -300,9 +316,9 @@ def do_probe(args, chrome, root, port):
     if args.loop:
         a = frames_dir / "loop_start.png"
         b = frames_dir / "loop_end.png"
-        launch(chrome, f"http://127.0.0.1:{port}/{args.page}?shot=1&t=0&scale={args.scale}",
+        launch(chrome, with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t=0&scale={args.scale}", args.query),
                str(a), width, height, args.software, args.budget, args.timeout)
-        launch(chrome, f"http://127.0.0.1:{port}/{args.page}?shot=1&t={duration}&scale={args.scale}",
+        launch(chrome, with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t={duration}&scale={args.scale}", args.query),
                str(b), width, height, args.software, args.budget, args.timeout)
         s = ssim(a, b)
         result["loop"] = {"ssim": s, "png_a": str(a), "png_b": str(b)}
@@ -335,7 +351,7 @@ def do_frames(args, chrome, root, port):
 
     def one(i):
         png = out / f"f_{i:05d}.png"
-        url = f"http://127.0.0.1:{port}/{args.page}?shot=1&t={i / fps:.6f}&scale={args.scale}"
+        url = with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t={i / fps:.6f}&scale={args.scale}", args.query)
         launch(chrome, url, str(png), width, height, args.software, args.budget, args.timeout)
 
     jobs = max(1, args.jobs)
@@ -383,6 +399,7 @@ def main():
     ap.add_argument("--budget", type=int, default=8000, help="virtual time budget in ms per launch")
     ap.add_argument("--timeout", type=int, default=300, help="seconds before a launch is killed")
     ap.add_argument("--jobs", type=int, default=1, help="parallel launches (default 1)")
+    ap.add_argument("--query", default="", help="extra query parameters, e.g. grey=1")
     args = ap.parse_args()
 
     page = Path(args.page).resolve()

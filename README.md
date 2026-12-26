@@ -105,7 +105,7 @@ Use when the user asks for a cinematic 3D shot, product film, motion graphics, l
 
 - [`motion-studio/SKILL.md`](motion-studio/SKILL.md) - main skill: the brief, engine and repo choice, the one clock, grey blockout, the look loop, the five motion checks, sound, export.
 - [`motion-studio/assets/stage.html`](motion-studio/assets/stage.html) - the `window.studio` page every other file depends on: `seek(t)`, `probe(t)`, `?t=` seeking, seeded random, no dependencies.
-- [`motion-studio/scripts/shoot.py`](motion-studio/scripts/shoot.py) - renders stills plus a contact sheet, walks every frame for `probe.json`, renders frames for the export. `--scale`, `--software`, `--repeat`, `--loop`, `--frames`.
+- [`motion-studio/scripts/shoot.py`](motion-studio/scripts/shoot.py) - renders stills plus a contact sheet, walks every frame for `probe.json`, renders frames for the export. Drives Chrome headless directly (no playwright install needed). `--scale`, `--software`, `--repeat`, `--loop`, `--frames`, `--query`.
 - [`motion-studio/scripts/motion.py`](motion-studio/scripts/motion.py) - the five checks: same `t` twice, speed jumps, contact slide, loop seam, first and last frame.
 - [`motion-studio/references/brief.md`](motion-studio/references/brief.md) - the ten-line shot brief, a worked example, the gaps people leave.
 - [`motion-studio/references/repos.md`](motion-studio/references/repos.md) - each repo: take it for, leave it when, licence, install, traps, how to drive it frame by frame.
@@ -113,5 +113,6 @@ Use when the user asks for a cinematic 3D shot, product film, motion graphics, l
 - [`motion-studio/references/motion.md`](motion-studio/references/motion.md) - what the probe numbers mean, what good weight looks like, how to fix a failed check.
 - [`motion-studio/references/sound-export.md`](motion-studio/references/sound-export.md) - the four sound layers, generating and measuring audio, the export and the file check.
 - [`motion-studio/examples/briefs.md`](motion-studio/examples/briefs.md) - eighteen worked briefs, from a glass buoy in a green swell to a paper strip music box.
+- [`motion-studio/NOTES.md`](motion-studio/NOTES.md) - where the shipped code departs from SKILL.md (it does not use playwright, and should not be made to), and the choices made where the SKILL is silent.
 
 Install: `npx skills add Jeff9James/skills --skill motion-studio`

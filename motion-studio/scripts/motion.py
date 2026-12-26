@@ -116,7 +116,11 @@ def check_speed_jumps(p, series, fps):
     # a jump is one frame that breaks from its neighbours, not steady acceleration:
     # free fall changes speed every frame and is not a jump. Compare each frame with the
     # median of the ten frames around it.
-    top = max(all_a)
+    # the floor is relative to how fast things move, not to the sharpest acceleration in
+    # the film: a film where everything is smooth has no sharp acceleration at all, and a
+    # threshold scaled to that would flag floating-point noise as a jump.
+    vmax = max((v for key in sp for _, v in sp[key]), default=0.0)
+    floor = 0.05 * vmax
     offenders = []
     worst_ratio = 0.0
     for k, a in per_key.items():
@@ -125,7 +129,7 @@ def check_speed_jumps(p, series, fps):
             lo, hi = max(0, i - 5), min(len(vals), i + 6)
             local = median(vals[lo:hi]) or 1e-9
             ratio = dv / local
-            if dv > 8 * local and dv > 0.02 * top:
+            if dv > 8 * local and dv > floor:
                 worst_ratio = max(worst_ratio, ratio)
                 if not near_hit(t, hits, fps):
                     offenders.append((round(t, 3), k, round(dv, 3)))
