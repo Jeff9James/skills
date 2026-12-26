@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stage</title>
+<!--
+  stage.html — the smallest page that satisfies the window.studio contract in SKILL.md.
+
+  It has no dependencies on purpose: one canvas, one clock, one function that draws a
+  given t. Copy it into your project, then replace the PLACEHOLDER SCENE block with your
+  engine (three.js, canvas2d, WebGL2, whatever). Keep everything above and below that
+  block exactly as it is, because shoot.py and motion.py rely on it:
+
+    ?t=2.5        draw that one moment and stop. This is how a still is captured.
+    ?shot=1       same as ?t, plus it writes the probe JSON into the DOM for shoot.py.
+    ?probe_all=1  walk every frame of the film and dump probe(t) for all of them.
+    ?scale=0.5    draw at half size (drafts). studio.width/height follow the scale.
+    (no query)    live preview: animate in real time, for looking at it in a browser.
+
+  Rules this file is built to keep:
+    - the picture is a pure function of t. No Date.now, no Math.random (use rng() below),
+      no state that depends on which frame was drawn before.
+    - seek(t) may be called in any order, any number of times.
+    - seek(t) returns a promise or nothing; when it resolves the frame is on screen.
+-->
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script type="application/json" id="probe">{}</script>
+<script>
+"use strict";
+
+/* ---------- the contract ---------- */
+
+const q = new URLSearchParams(location.search);
+const SHOT = q.get("shot") === "1";
+const PROBE_ALL = q.get("probe_all") === "1";
+const SCALE = parseFloat(q.get("scale") || "1") || 1;
+const T_ASKED = q.has("t") ? parseFloat(q.get("t")) : null;
+
+const studio = {
+  width: 0, height: 0, fps: 60, duration: 8,
+  ready: null,
+  seek: null,          // set by the scene below
+  probe: null,         // set by the scene below
+  contacts: {},        // { foot: [[1.2, 1.6]] }  seconds when a planted thing must not slide
+  hits: []             // [4.2]                      seconds where a sudden stop is on purpose
+};
+window.studio = studio;
+
+/* ---------- seeded random, so every run draws the same thing ---------- */
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(0x5EED);   // one seed for the whole film. Re-seed per system if you need.
+
+/* ---------- size ---------- */
+
+const BASE_W = 1920, BASE_H = 1080;
+studio.width = Math.round(BASE_W * SCALE);
+studio.height = Math.round(BASE_H * SCALE);
+
+const canvas = document.getElementById("stage");
+canvas.width = studio.width;
+canvas.height = studio.height;
+canvas.style.width = studio.width + "px";
+canvas.style.height = studio.height + "px";
+
+/* ---------- PLACEHOLDER SCENE (replace this block) ----------
+   A grey cube turning above a grey floor. Real sizes: cube 0.6 m, floor 6 m across,
+   camera 1.6 m up, 50 mm. It exists to prove the contract, not to look like anything. */
+
+const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, alpha: false });
+if (!gl) throw new Error("no webgl2");
+
+const VS = `#version 300 es
+in vec3 pos;
+in vec3 nrm;
+uniform mat4 mvp;
+uniform mat4 model;
+out vec3 vN;
+out vec3 vW;
+void main() {
+  vN = mat3(model) * nrm;
+  vW = (model * vec4(pos, 1.0)).xyz;
+  gl_Position = mvp * vec4(pos, 1.0);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec3 vN;
+in vec3 vW;
+uniform vec3 sunDir;     // pointing from the surface to the sun
+uniform vec3 albedo;
+uniform vec3 camPos;
+out vec4 fragColor;
+void main() {
+  vec3 n = normalize(vN);
+  float d = max(dot(n, sunDir), 0.0);
+  vec3 v = normalize(camPos - vW);
+  vec3 h = normalize(v + sunDir);
+  float spec = pow(max(dot(n, h), 0.0), 48.0) * 0.08;
+  vec3 col = albedo * (0.03 + 0.97 * d) + spec;
+  col = col / (1.0 + col);                       // cheap filmic
+  fragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+
+const U = {
+  mvp: gl.getUniformLocation(prog, "mvp"),
+  model: gl.getUniformLocation(prog, "model"),
+  sunDir: gl.getUniformLocation(prog, "sunDir"),
+  albedo: gl.getUniformLocation(prog, "albedo"),
+  camPos: gl.getUniformLocation(prog, "camPos"),
+};
+
+function box(w, h, d) {
+  const p = [], n = [];
+  const faces = [
+    [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+    [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, -1, 0], [0, 0, -1], [1, 0, 0]],
+    [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [-1, 0, 0], [0, 1, 0]],
+  ];
+  const half = [w / 2, h / 2, d / 2];
+  const scaleOn = (axis, s) => axis.map((c, i) => c * half[i] * s);
+  for (const [f, u, v] of faces) {
+    const fc = scaleOn(f, 1), uu = scaleOn(u, 1), vv = scaleOn(v, 1);
+    for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) {
+      p.push(fc[0] + uu[0] * su + vv[0] * sv, fc[1] + uu[1] * su + vv[1] * sv, fc[2] + uu[2] * su + vv[2] * sv);
+      n.push(f[0], f[1], f[2]);
+    }
+  }
+  return { pos: new Float32Array(p), nrm: new Float32Array(n), count: p.length / 3 };
+}
+
+function upload(mesh) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const pb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, pb);
+  gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "pos");
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+  const nb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, nb);
+  gl.bufferData(gl.ARRAY_BUFFER, mesh.nrm, gl.STATIC_DRAW);
+  const aNrm = gl.getAttribLocation(prog, "nrm");
+  gl.enableVertexAttribArray(aNrm);
+  gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+  return { vao, count: mesh.count };
+}
+
+const cube = upload(box(0.6, 0.6, 0.6));
+const floor = upload(box(6, 0.02, 6));
+
+/* tiny 4x4 matrix helpers, column major like WebGL wants */
+function perspective(fovyDeg, aspect, near, far) {
+  const f = 1 / Math.tan((fovyDeg * Math.PI / 180) / 2);
+  const nf = 1 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, 2 * far * near * nf, 0,
+  ]);
+}
+function lookAt(eye, target, up) {
+  const z = norm(sub(eye, target)), x = norm(cross(up, z)), y = cross(z, x);
+  return new Float32Array([
+    x[0], y[0], z[0], 0,
+    x[1], y[1], z[1], 0,
+    x[2], y[2], z[2], 0,
+    -dot(x, eye), -dot(y, eye), -dot(z, eye), 1,
+  ]);
+}
+function mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    let s = 0;
+    for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+    o[c * 4 + r] = s;
+  }
+  return o;
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function norm(a) { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+function rotY(a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]);
+}
+function translate(x, y, z) {
+  return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
+}
+
+/* the scene: two numbers in, one picture out. Everything below is a function of t. */
+
+const SUN = norm([-0.7, 0.55, 0.35]);   // hard key from the left, 33 degrees up
+const EYE = [0, 1.6, 2.6];
+const CAM = lookAt(EYE, [0, 0.45, 0], [0, 1, 0]);
+const PROJ = perspective(39.6, studio.width / studio.height, 0.05, 60);   // 39.6 deg vertical ~ 50 mm on 36 mm
+
+// contacts: the cube must not slide horizontally once it is down
+studio.contacts = { cube: [[0.95, 1.6]] };
+// hits: the cube lands here. Declare the frame the stop actually happens on, not the
+// frame you meant it to happen on: motion.py allows a jump only within 1.5 frames of a hit.
+studio.hits = [0.92];
+// this template does not loop, so `--loop` on it fails on purpose: that is check 4 working.
+// Make your scene return to its starting state by t=duration if you want the seam to pass.
+
+function cubeY(t) {
+  // falls from 1.4 m to rest at 0.3 m, lands at 1.0 s, then a small settle
+  const g = 9.81, t0 = 0.45, drop = 1.1;
+  if (t < t0) return 0.3 + drop;
+  const tf = Math.sqrt((2 * drop) / g);
+  if (t < t0 + tf) return 0.3 + drop - 0.5 * g * (t - t0) * (t - t0);
+  const u = t - (t0 + tf);
+  return 0.3 + 0.045 * Math.exp(-9 * u) * Math.sin(26 * u);
+}
+
+function draw(t) {
+  const w = studio.width, h = studio.height;
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(0.02, 0.02, 0.025, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.useProgram(prog);
+  gl.uniform3f(U.sunDir, SUN[0], SUN[1], SUN[2]);
+  gl.uniform3f(U.camPos, EYE[0], EYE[1], EYE[2]);
+
+  // floor
+  gl.uniformMatrix4fv(U.mvp, false, mul(PROJ, mul(CAM, translate(0, 0, 0))));
+  gl.uniformMatrix4fv(U.model, false, translate(0, 0, 0));
+  gl.uniform3f(U.albedo, 0.22, 0.22, 0.23);
+  gl.bindVertexArray(floor.vao);
+  gl.drawArrays(gl.TRIANGLES, 0, floor.count);
+
+  // cube
+  const model = mul(translate(0, cubeY(t), 0), rotY(0.6 + t * 1.1));
+  gl.uniformMatrix4fv(U.mvp, false, mul(PROJ, mul(CAM, model)));
+  gl.uniformMatrix4fv(U.model, false, model);
+  gl.uniform3f(U.albedo, 0.55, 0.56, 0.58);
+  gl.bindVertexArray(cube.vao);
+  gl.drawArrays(gl.TRIANGLES, 0, cube.count);
+  gl.bindVertexArray(null);
+}
+
+/* probe: the numbers motion.py checks. World-space points, metres, y up. */
+function probe(t) {
+  return { cube: [0, cubeY(t), 0] };
+}
+
+/* ---------- end of placeholder scene ---------- */
+
+studio.seek = function (t) {
+  draw(t);
+  return Promise.resolve();
+};
+studio.probe = probe;
+studio.ready = Promise.resolve();
+
+/* ---------- the plumbing that makes stills and probes possible ---------- */
+
+function dumpProbe(obj) {
+  document.getElementById("probe").textContent = JSON.stringify(obj);
+}
+
+function meta() {
+  return {
+    width: studio.width, height: studio.height, fps: studio.fps, duration: studio.duration,
+    hits: studio.hits || [], contacts: studio.contacts || {},
+  };
+}
+
+async function main() {
+  await studio.ready;
+  if (PROBE_ALL) {
+    const n = Math.round(studio.duration * studio.fps);
+    const frames = [];
+    for (let i = 0; i < n; i++) frames.push({ i, t: i / studio.fps, probe: studio.probe(i / studio.fps) });
+    dumpProbe({ meta: meta(), frames });
+    await studio.seek(0);            // leave something on the canvas
+    return;
+  }
+  if (T_ASKED !== null || SHOT) {
+    const t = T_ASKED === null ? 0 : T_ASKED;
+    await studio.seek(t);
+    if (SHOT) dumpProbe({ meta: meta(), t, probe: studio.probe(t) });
+    return;
+  }
+  // live preview: real time, looping
+  const start = performance.now();
+  function frame() {
+    const t = ((performance.now() - start) / 1000) % studio.duration;
+    studio.seek(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+main();
+</script>
+</body>
+</html>

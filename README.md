@@ -98,3 +98,20 @@ Use when asked to apply design psychology to an interface, to audit a screen, ap
 - [`product-design-psychology/references/coverage.md`](product-design-psychology/references/coverage.md) - what was read (all 41 chapters, from the site's sitemap) and what was not.
 
 Install: `npx skills add Jeff9James/skills --skill product-design-psychology`
+
+## motion-studio
+
+Use when the user asks for a cinematic 3D shot, product film, motion graphics, launch video, explainer, looping hero animation, game-like scene or "make this clip look real", or wants an existing render to look less fake. Turns one sentence into a finished short film made with code (three.js, Blender, HTML motion, physics, sound): it picks 1 to 3 repos that fit, builds on a deterministic clock, looks at its own frames, fixes the most fake thing, checks the motion with numbers, adds sound and exports an MP4. Not for editing footage that is already shot, and not for AI video generators.
+
+- [`motion-studio/SKILL.md`](motion-studio/SKILL.md) - main skill: the brief, engine and repo choice, the one clock, grey blockout, the look loop, the five motion checks, sound, export.
+- [`motion-studio/assets/stage.html`](motion-studio/assets/stage.html) - the `window.studio` page every other file depends on: `seek(t)`, `probe(t)`, `?t=` seeking, seeded random, no dependencies.
+- [`motion-studio/scripts/shoot.py`](motion-studio/scripts/shoot.py) - renders stills plus a contact sheet, walks every frame for `probe.json`, renders frames for the export. `--scale`, `--software`, `--repeat`, `--loop`, `--frames`.
+- [`motion-studio/scripts/motion.py`](motion-studio/scripts/motion.py) - the five checks: same `t` twice, speed jumps, contact slide, loop seam, first and last frame.
+- [`motion-studio/references/brief.md`](motion-studio/references/brief.md) - the ten-line shot brief, a worked example, the gaps people leave.
+- [`motion-studio/references/repos.md`](motion-studio/references/repos.md) - each repo: take it for, leave it when, licence, install, traps, how to drive it frame by frame.
+- [`motion-studio/references/fake-list.md`](motion-studio/references/fake-list.md) - what gives away a computer picture, worst first, with the fix for each.
+- [`motion-studio/references/motion.md`](motion-studio/references/motion.md) - what the probe numbers mean, what good weight looks like, how to fix a failed check.
+- [`motion-studio/references/sound-export.md`](motion-studio/references/sound-export.md) - the four sound layers, generating and measuring audio, the export and the file check.
+- [`motion-studio/examples/briefs.md`](motion-studio/examples/briefs.md) - eighteen worked briefs, from a glass buoy in a green swell to a paper strip music box.
+
+Install: `npx skills add Jeff9James/skills --skill motion-studio`
