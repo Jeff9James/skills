@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas • The Drop He Never Saw</title>
+<style>
+@font-face{font-family:M;src:url(@FONT@);font-weight:100 900}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;background:#121214;color:white;font:15px system-ui}
+canvas{height:min(calc(100svh - 85px),177vw);border-radius:8px;max-width:100vw}
+footer{display:flex;align-items:center;gap:12px;margin-top:12px;width:min(92vw,520px)}
+button{background:white;color:#111;font:inherit;border:none;border-radius:30px;min-width:78px;padding:10px;cursor:pointer}input{min-width:40px;flex:1}output{font-variant-numeric:tabular-nums}
+</style><body>
+<footer><button disabled>Play</button><input type="range" aria-label="Time" min="0" max="@SECONDS@" step=".01" value="0"><output>0.0</output></footer>
+<script>@ENGINE@</script>
+<script>
+const {D,RoundedBoxGeometry,HDRLoader,HumanAvatar,loadHumanPackage}=AtlasWebGL,files=@IMAGES@,sound=new Audio("@AUDIO@")
+function asset(path){if(!Object.hasOwn(files,path)) throw Error('Missing asset '+path);return files[path]}
+D.DefaultLoadingManager.setURLModifier(asset)
+async function setup(){
+@SCENE@
+const button=document.querySelector('button'),slider=document.querySelector('input'),readout=document.querySelector('output')
+const frame=()=>{const pos=Math.min(+slider.max,sound.currentTime);window.draw(pos,false);readout.textContent=pos.toFixed(1)+' s';slider.value=pos}
+let id
+function loop(){frame();if(sound.currentTime>=+slider.max)sound.pause();if(!sound.paused)id=requestAnimationFrame(loop)}
+button.disabled=false
+button.onclick=()=>{if(sound.paused){if(sound.currentTime>=+slider.max-.01)sound.currentTime=0;sound.play()}else sound.pause()}
+slider.oninput=()=>{sound.currentTime=Number(slider.value);frame()}
+sound.onplay=()=>{button.textContent='Pause';loop()}
+sound.onpause=()=>{cancelAnimationFrame(id);button.textContent='Play';frame()}
+if(!location.search)frame()
+}
+setup().catch(err=>{window.failure=err.message;document.querySelector('footer').textContent="Preview error • "+err.message})
+</script></body></html>
