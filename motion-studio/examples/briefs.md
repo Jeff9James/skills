@@ -1,3 +1,49 @@
+# Entry points
+
+Five prompts to start from, in the words they arrived in. Paste one, then follow [SKILL.md](../SKILL.md). The line under each prompt says which steps do the work, and where the skill has nothing to catch it.
+
+## Launch video
+
+```
+Use opused. Make a 10 second launch video for [product + link]. Read the page first and use only facts and colours from it. Start mid-action, show one real feature working, end on the product name. 1080x1350, loop, sound on.
+```
+
+Lands on step 1 (frame, loop, sound; frame 0 as the poster; the name on the last frame), step 5, step 7 loop seam, step 8. Not in the skill: reading the page for its facts and colours, and showing a real feature of a real product.
+
+## Cut my footage
+
+```
+Use opused. Cut [file.mp4] to under 45 seconds. Keep the strongest claim first, remove pauses and restarts, add captions and two punch-ins. Show me the cut list before you render.
+```
+
+Lands on nothing yet. The skill does not edit footage that is already shot, and it has no cut list, no captions and no punch-ins.
+
+## 3D loop
+
+```
+Use opused. Make an 8 second 3D loop of [object] being taken apart and put back together. Real materials, one warm key light, slow camera. Show me the grey blockout first, then finish it.
+```
+
+Lands on all ten brief lines, step 5 (the grey blockout is that step), step 6, step 7 loop seam. The best supported of the five.
+
+## Score a video
+
+```
+Use opused. Watch the frames of [file.mp4], find every contact and cut, then write a soundtrack for it: calm chords, soft hits on the contacts, nothing on empty moves. Keep the picture as it is.
+```
+
+Lands on step 8 for the writing and the hits. Not in the skill: finding the contacts and cuts in a file you did not make, and putting the score on without touching the picture.
+
+## Brand kit
+
+```
+Use opused. Build me a reusable kit from [website]: title card, lower third, transition, chart, end card. Then make one 12 second video with it about [topic].
+```
+
+Lands on step 1 and step 5 for a title card and an end card. Not in the skill: the lower third, the transition, the chart, the kit being reusable, and reading the website for its brand.
+
+# Worked briefs
+
 1. Glass buoy in a green swell
 
 Make a 9 second loop, 1080x1350, 60 fps, in plain WebGL2: an old glass fishing buoy riding a heavy green swell at dawn.
