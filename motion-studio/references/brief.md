@@ -85,3 +85,23 @@ instead of animation.
 If the request is one line, write the brief as above and then show the user only the lines you chose
 that they might disagree with: hero, light, and the end. Three lines, not ten. Ten lines of brief is
 homework; three is a decision.
+
+## The five entry points
+
+Five prompts arrive as one line each, with a tool named in the first sentence. Keep that sentence: it names the studio the person wants, and this skill has no step of its own for choosing one.
+
+| Entry point | Brief lines it fills | Steps that carry it | What it asks for that the skill does not have |
+|---|---|---|---|
+| Launch video, 10 s, 1080x1350, loop, sound on | Frame, First and last frame, Sound | 5, because frame 0 has to work as a poster, which is what "start mid-action" means; 7 for the loop seam; 8 for the sound | reading the product page for its facts and palette; one real feature of a real product; the no-real-brands rule has no exception for the brand the film is for |
+| Cut my footage, under 45 s | Frame, for the limit | none | the whole job. The skill says it is not for footage that is already shot, and it has no cut list, no captions and no punch-ins |
+| 3D loop, 8 s | Idea, Material, Light, Motion, First and last frame | 5, 6, 7 | nothing. "Show me the grey blockout first, then finish it" is steps 5 and 6 written as one sentence |
+| Score a video | Sound | 8, for the score and the hits on the picture | finding the contacts and cuts in a file someone else made; an export that leaves the picture alone, since step 9 renders it again from frames |
+| Brand kit | Frame | 1 and 5, for a title card and an end card | the lower third, the transition, the chart, a kit that is reused across films, reading the website for its brand, and a handover that delivers the kit and not only one film |
+
+### What each gap would need
+
+- **Reading a page.** A step 0 that opens the link, writes down the facts the film will state and the colours it will use, and a check at handover that every colour on screen came from that list. Without it, "use only facts and colours from it" can be claimed but not honoured.
+- **A real product.** Real screens, which this skill has no route to capture, and an exception to the no-real-brands rule when the film belongs to that brand. Neither exists, so a launch film here is for an invented product until someone adds both.
+- **Footage that is already shot.** A step before any render: a cut list with an in and an out time for every cut and the reason for it, approved before the render. Then captions timed to the speech, and punch-ins as a second framing over a frame range.
+- **Scoring an existing film.** A frame-analysis step that outputs the contact and cut times, and a mux export (`ffmpeg -i film.mp4 -i score.wav -c:v copy`) instead of step 9's render from frames.
+- **A reusable kit.** A step that builds named components once, a project layout that reuses them, and a handover that delivers the kit and the film together.
