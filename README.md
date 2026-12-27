@@ -119,9 +119,18 @@ Install: `npx skills add Jeff9James/skills --skill motion-studio`
 
 ## video-directory
 
-Use when making a video or a motion piece with code. Two studio skills, and one index of every repo they build on.
+Use when making a video or a motion piece with code. Four skills: two studios, one channel pipeline, one worked 3D short. Plus one index of every repo the studios build on.
 
 - [`video-directory/opused/SKILL.md`](video-directory/opused/SKILL.md) - opused: the whole motion team in one skill, from shot plan to a finished MP4 with sound, checking its own frames.
 - [`video-directory/motion-studio/SKILL.md`](video-directory/motion-studio/SKILL.md) - motion-studio: brief, blockout, look, fix loop on one clock, the five motion checks, sound and export.
 - [`video-directory/motion-studio/examples/briefs.md`](video-directory/motion-studio/examples/briefs.md) - eighteen worked briefs plus the five entry-point prompts.
-- [`video-directory/REFERENCES.md`](video-directory/REFERENCES.md) - every repo either skill links to, one line each: what it does and its licence.
+- [`video-directory/shorts-engine/SKILL.md`](video-directory/shorts-engine/SKILL.md) - shorts-engine: the 30 day pipeline for a faceless animated science channel, from Sulfur's article. Which decision to steal from Ricks Clips, Zack D. Films and fern; how to collect and rank the first 10 uploads; the six line script; the timing maths with the worked Lamborghini numbers; the phone gate before rendering; subs per 1,000 engaged views instead of raw views; the four conditions for a longform video; the 30 day calendar; and what the free material does not include.
+- [`video-directory/shorts-engine/references/numbers.md`](video-directory/shorts-engine/references/numbers.md) - every figure in the article and its images, with where each came from and the two places the text and an image count different ties.
+- [`video-directory/atlas-pitch-drop/SKILL.md`](video-directory/atlas-pitch-drop/SKILL.md) - atlas-pitch-drop: Atlas's free skill, downloaded from atlasscales.app. Builds or remixes a narrated vertical 3D science short with a rigged character, practical props, timed captions and a camera that follows the action. Ships the whole editable three.js project for his 29.8 s film, plus direction, export and citation notes.
+- [`video-directory/atlas-pitch-drop/SOURCE.md`](video-directory/atlas-pitch-drop/SOURCE.md) - where that ZIP came from, what is in it, and its licences.
+
+- [`video-directory/REFERENCES.md`](video-directory/REFERENCES.md) - every repo either studio skill links to, one line each: what it does and its licence.
+
+Install: `npx skills add Jeff9James/skills --skill shorts-engine`
+
+Install: `npx skills add Jeff9James/skills --skill atlas-pitch-drop`
