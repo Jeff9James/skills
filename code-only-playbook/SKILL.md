@@ -1,6 +1,6 @@
 ---
 name: code-only-playbook
-description: Use when the user wants a motion spot, short film, 3D shot or browser game made by code that draws every frame, with no video model. Copy-ready prompts and the working rules from wluha's Opus 5.6 playbook: stills before movement, grey boxes before detail, short pieces with a strict check before the long render, no full human faces in films, one tiny job per agent. Not for editing footage that already exists.
+description: "Use when the user wants a motion spot, short film, 3D shot or browser game made by code that draws every frame, with no video model. Copy-ready prompts and the working rules from wluha's Opus 5.6 playbook: stills before movement, grey boxes before detail, short pieces with a strict check before the long render, no full human faces in films, one tiny job per agent. Not for editing footage that already exists."
 license: MIT
 ---
 
