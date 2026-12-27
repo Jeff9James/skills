@@ -46,7 +46,7 @@ means you did not run that measurement, and the hand-over must say so.
 
 - **Speed** of a probe point: `|p(t+1/fps) - p(t)| * fps`, in metres per second, plotted at the midpoint.
 - **A jump** is one frame whose change in speed is more than 8x the median change of the ten frames
-  around it, and more than 2% of the sharpest change in the film. Steady acceleration (free fall) is
+  around it, and more than 5% of the fastest speed in the film. Steady acceleration (free fall) is
   *not* a jump: it changes speed every frame by the same amount, so its local median equals itself.
 - **Contact slide** is horizontal distance only (x and z). A planted object may still settle or squash
   vertically; that is not sliding, and `motion.py` reports the vertical travel separately.
