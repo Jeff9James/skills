@@ -116,3 +116,12 @@ Use when the user asks for a cinematic 3D shot, product film, motion graphics, l
 - [`motion-studio/NOTES.md`](motion-studio/NOTES.md) - where the shipped code departs from SKILL.md (it does not use playwright, and should not be made to), and the choices made where the SKILL is silent.
 
 Install: `npx skills add Jeff9James/skills --skill motion-studio`
+
+## video-directory
+
+Use when making a video or a motion piece with code. Two studio skills, and one index of every repo they build on.
+
+- [`video-directory/opused/SKILL.md`](video-directory/opused/SKILL.md) - opused: the whole motion team in one skill, from shot plan to a finished MP4 with sound, checking its own frames.
+- [`video-directory/motion-studio/SKILL.md`](video-directory/motion-studio/SKILL.md) - motion-studio: brief, blockout, look, fix loop on one clock, the five motion checks, sound and export.
+- [`video-directory/motion-studio/examples/briefs.md`](video-directory/motion-studio/examples/briefs.md) - eighteen worked briefs plus the five entry-point prompts.
+- [`video-directory/REFERENCES.md`](video-directory/REFERENCES.md) - every repo either skill links to, one line each: what it does and its licence.
