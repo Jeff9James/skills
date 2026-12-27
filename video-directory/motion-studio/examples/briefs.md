@@ -314,4 +314,3 @@ Now let that JSON build the picture. A strip of cream paper with punched holes r
 If I change a note in the JSON, sound and picture must both change.
 
 Check: distance between note time and tooth snap, maximum one frame. Paper never slips. Macro lens, warm desk lamp, paper fibres visible. 1080x1350, 60 fps, three.js for the picture. musicbox.mp4
-
