@@ -134,3 +134,12 @@ Use when making a video or a motion piece with code. Four skills: two studios, o
 Install: `npx skills add Jeff9James/skills --skill shorts-engine`
 
 Install: `npx skills add Jeff9James/skills --skill atlas-pitch-drop`
+
+## code-only-playbook
+
+Use when the user wants a motion spot, short film, 3D shot or browser game made by code that draws every frame, with no video model. Copy-ready prompts and the working rules from wluha's Opus 5.6 playbook: stills before movement, grey boxes before detail, short pieces with a strict check before the long render, no full human faces in films, one tiny job per agent. Companion to `motion-studio`, which is the build loop; this is how to ask for the piece and how to direct the notes.
+
+- [`code-only-playbook/SKILL.md`](code-only-playbook/SKILL.md) - main skill: the ten rules, the steps from house rules to final check, and every prompt from the thread, verbatim.
+- [`code-only-playbook/references/coverage.md`](code-only-playbook/references/coverage.md) - where the prompts came from, how they were retrieved, what was left out.
+
+Install: `npx skills add Jeff9James/skills --skill code-only-playbook`
