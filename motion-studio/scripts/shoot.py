@@ -139,11 +139,16 @@ def launch(chrome, url, png_path, width, height, software, budget_ms, timeout):
             probe = json.loads(dom[i + len(marker):j])
         except Exception as e:  # noqa: BLE001
             probe = {"error": f"probe json unreadable: {e}"}
-    if probe is None:
+    if not probe:
+        # an empty block means main() never finished: the scene threw, or the page had no
+        # WebGL at all. A headless Chrome with no GPU gives a black canvas and no error, so
+        # say the likely cause instead of writing a black still and calling it a render.
         msg = (out.stderr or "").strip().splitlines()[-6:]
         raise SystemExit(
-            "shoot.py: the page produced no probe block. The scene threw before it drew.\n"
-            + "\n".join(msg)
+            "shoot.py: the page wrote nothing to #probe. The scene threw before it drew, or "
+            "there is no WebGL in this browser.\n"
+            "  Try --software (forces SwiftShader), and check the console with "
+            "--dump-dom on the same ?shot=1 URL.\n" + "\n".join(msg)
         )
     return probe, dt
 
@@ -215,7 +220,7 @@ def do_stills(args, chrome, root, port):
         url = with_query(f"http://127.0.0.1:{port}/{args.page}?shot=1&t={t}&scale={args.scale}", args.query)
         probe, dt = launch(chrome, url, str(png), width, height, args.software, args.budget, args.timeout)
         seconds.append(dt)
-        if k == 0 and "meta" in probe:
+        if k == 0 and isinstance(probe.get("meta"), dict):
             # the page owns its size; after the first launch we use exactly what it reported
             width = probe["meta"].get("width", width)
             height = probe["meta"].get("height", height)
@@ -401,6 +406,9 @@ def main():
     ap.add_argument("--jobs", type=int, default=1, help="parallel launches (default 1)")
     ap.add_argument("--query", default="", help="extra query parameters, e.g. grey=1")
     args = ap.parse_args()
+    # the page owns these; these are the fallbacks for a page whose meta never arrives
+    args.hits = []
+    args.contacts = {}
 
     page = Path(args.page).resolve()
     if not page.exists():
