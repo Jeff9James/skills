@@ -4,6 +4,8 @@ Read only the entries you picked. Every one of these changes; check the README a
 version you pin before you install. Licences below were checked when this was written and are the
 reason several of these are "look first".
 
+Licences below come from each repo's own LICENSE file and GitHub's licence metadata, read 27 December 2026.
+
 Two rules that save a whole day:
 
 - **Pin the version and keep it in the project folder.** `npm i three@0.169.0 --save-exact`, or copy the
@@ -38,7 +40,7 @@ frame or they lag a frame behind; `InstancedMesh.instanceMatrix.needsUpdate = tr
 
 ## pmndrs/postprocessing — the effects pass
 
-MIT, `npm i postprocessing` (peer: three). `EffectComposer` with `RenderPass` + `EffectPass`; has
+Zlib, `npm i postprocessing` (peer: three). `EffectComposer` with `RenderPass` + `EffectPass`; has
 `DepthOfFieldEffect`, `BloomEffect`, `NoiseEffect`, `VignetteEffect`, `SMAAEffect`, `ToneMappingEffect`.
 
 Take it for: glow, focus, grain, vignette on a three.js scene.
@@ -112,7 +114,7 @@ masses in kg or the numbers mean nothing.
 
 ## Genesis — soft bodies, cloth, liquid, sand together
 
-Apache-2.0 (Genesis-Embodied-AI). Python, PyTorch, a real GPU (CUDA or ROCm). Install is measured in
+Apache-2.0 (Genesis-Embodied-AI/genesis-world). Python, PyTorch, a real GPU (CUDA or ROCm). Install is measured in
 gigabytes and it brings its own torch.
 
 Take it for: pudding, cream, cloth, granular material solved together, with real densities.
@@ -148,7 +150,7 @@ the simplification.
 
 ## MCP for Blender (blender-mcp) — Claude inside a live Blender
 
-MIT (ahujasid). Addon in Blender plus a server; gives you scene inspection, object creation, code
+GPL-3.0 (ahujasid). Addon in Blender plus a server; gives you scene inspection, object creation, code
 execution.
 
 Take it for: working in a scene the user already has open.
@@ -164,8 +166,7 @@ a .blend you cannot rebuild.
 
 ## Infinigen — plants and rooms where every copy differs
 
-Princeton VL. **Read LICENSE: it is free for non-commercial and research use; commercial use needs their
-terms.** Windows support is experimental at best.
+Princeton VL. **BSD-3-Clause.** Windows support is experimental at best.
 
 Take it for: an orchard where no two trees are cousins, indoor scenes with variation.
 Leave it when: one hero tree, or Windows. Generate on Linux, export GLB, bring the GLB back.
