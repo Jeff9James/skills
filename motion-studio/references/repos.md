@@ -148,9 +148,9 @@ Traps: meshopt-compressed GLBs need `MeshoptDecoder` in three; `-tc` needs a KTX
 triangles and file size before and after, and look at the two pictures side by side before you accept
 the simplification.
 
-## MCP for Blender (blender-mcp) — Claude inside a live Blender
+## MCP for Blender (ahujasid/mcp-for-blender) — Claude inside a live Blender
 
-GPL-3.0 (ahujasid). Addon in Blender plus a server; gives you scene inspection, object creation, code
+GPL-3.0 (ahujasid/mcp-for-blender). Addon in Blender plus a server; gives you scene inspection, object creation, code
 execution.
 
 Take it for: working in a scene the user already has open.
