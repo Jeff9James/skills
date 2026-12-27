@@ -221,6 +221,7 @@ function translate(x, y, z) {
 
 /* the scene: two numbers in, one picture out. Everything below is a function of t. */
 
+const HERO_SIZE = 0.6;          // the cube is 0.6 m; motion.py measures slide against this
 const SUN = norm([-0.7, 0.55, 0.35]);   // hard key from the left, 33 degrees up
 const EYE = [0, 1.6, 2.6];
 const CAM = lookAt(EYE, [0, 0.45, 0], [0, 1, 0]);
@@ -230,13 +231,13 @@ const PROJ = perspective(39.6, studio.width / studio.height, 0.05, 60);   // 39.
 studio.contacts = { cube: [[0.95, 1.6]] };
 // hits: the cube lands here. Declare the frame the stop actually happens on, not the
 // frame you meant it to happen on: motion.py allows a jump only within 1.5 frames of a hit.
-studio.hits = [0.92];
+studio.hits = [0.80];
 // this template does not loop, so `--loop` on it fails on purpose: that is check 4 working.
 // Make your scene return to its starting state by t=duration if you want the seam to pass.
 
 function cubeY(t) {
-  // falls from 1.4 m to rest at 0.3 m, lands at 1.0 s, then a small settle
-  const g = 9.81, t0 = 0.45, drop = 1.1;
+  // falls from 0.9 m to rest at 0.3 m, lands at 0.8 s, then a small settle
+  const g = 9.81, t0 = 0.45, drop = 0.6;
   if (t < t0) return 0.3 + drop;
   const tf = Math.sqrt((2 * drop) / g);
   if (t < t0 + tf) return 0.3 + drop - 0.5 * g * (t - t0) * (t - t0);
@@ -295,6 +296,7 @@ function meta() {
   return {
     width: studio.width, height: studio.height, fps: studio.fps, duration: studio.duration,
     hits: studio.hits || [], contacts: studio.contacts || {},
+    hero_size: HERO_SIZE,          // metres: the 1% contact test is a share of this
   };
 }
 
