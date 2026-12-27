@@ -112,7 +112,7 @@ Use when the user asks for a cinematic 3D shot, product film, motion graphics, l
 - [`motion-studio/references/fake-list.md`](motion-studio/references/fake-list.md) - what gives away a computer picture, worst first, with the fix for each.
 - [`motion-studio/references/motion.md`](motion-studio/references/motion.md) - what the probe numbers mean, what good weight looks like, how to fix a failed check.
 - [`motion-studio/references/sound-export.md`](motion-studio/references/sound-export.md) - the four sound layers, generating and measuring audio, the export and the file check.
-- [`motion-studio/examples/briefs.md`](motion-studio/examples/briefs.md) - eighteen worked briefs, from a glass buoy in a green swell to a paper strip music box.
+- [`motion-studio/examples/briefs.md`](motion-studio/examples/briefs.md) - eighteen worked briefs, from a glass buoy in a green swell to a paper strip music box, plus the five entry-point prompts to start from: launch video, cut my footage, 3D loop, score a video, brand kit.
 - [`motion-studio/NOTES.md`](motion-studio/NOTES.md) - where the shipped code departs from SKILL.md (it does not use playwright, and should not be made to), and the choices made where the SKILL is silent.
 
 Install: `npx skills add Jeff9James/skills --skill motion-studio`
