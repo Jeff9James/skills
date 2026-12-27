@@ -39,6 +39,7 @@ ones you chose. Ask only when the answer changes the engine, the length or the m
 | Done when | 3 checks you can fail |
 
 A worked example and the usual gaps: [references/brief.md](references/brief.md).
+Five prompts to start from, and where each one lands: [examples/briefs.md](examples/briefs.md#entry-points).
 
 ## 2. Choose the engine
 
