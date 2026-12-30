@@ -1,0 +1,11 @@
+# SAMPLE. One beat per line. |0.9 at the end of a line = 0.9 s of silence after it. Lines with # are notes and are not spoken.
+# 1 The plan
+It's Monday morning, and you've just decided that you're never getting out of bed again. |0.5
+It's warm, nobody can make you move, and the whole plan costs nothing.
+So you text your boss that you'll be back in about a year. |0.9
+# 2 The first problem
+The first problem turns up at lunch, because the fridge is in another room. |0.8
+So you order a pizza straight to the bed, every single day, for fifteen dollars.
+After a year, that's five thousand four hundred and seventy five dollars. |1.1
+And by the second week, the pizza guy has started bringing his friends. |0.8
+So could you actually stay in bed for a whole year? |1.2

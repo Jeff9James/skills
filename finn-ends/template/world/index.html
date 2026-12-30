@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><title>film</title><style>@font-face{font-family:Sign;src:url(sign.woff2)}@font-face{font-family:SignThin;src:url(signthin.woff2)}@font-face{font-family:Pen;src:url(pen.woff2)}body{margin:0;background:#000}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas>
+<script src=lib.js></script><script src=look.js></script><script src=chars.js></script><script src=sets.js></script><script src=timing.js></script><script src=kit.js></script><script src=places.js></script><script src=stage.js></script>
+<!-- your own props go in props.js, one file per chapter after it -->
+<script src=props.js></script>
+<!--SHOTS-->
+<script src=ch01.js></script>
+<!--/SHOTS-->
+<script>
+const cv=document.getElementById('c'),q=new URLSearchParams(location.search),SS=+(q.get('ss')||1);cv.width=1920*SS;cv.height=1080*SS;const ctx=cv.getContext('2d',{willReadFrequently:false});
+window.frame=(f,test)=>{X=ctx;X.setTransform(SS,0,0,SS,0,0);X.globalAlpha=1;BOIL=0;(test?TESTS[test]:FILM)(f);return cv.toDataURL('image/jpeg',.95)};
+Promise.all(['Sign','SignThin','Pen'].map(n=>document.fonts.load('40px '+n))).then(()=>window.READY=1);
+</script>
