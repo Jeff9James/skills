@@ -143,3 +143,15 @@ Use when the user wants a motion spot, short film, 3D shot or browser game made 
 - [`code-only-playbook/references/coverage.md`](code-only-playbook/references/coverage.md) - where the prompts came from, how they were retrieved, what was left out.
 
 Install: `npx skills add Jeff9James/skills --skill code-only-playbook`
+
+
+## finn-ends
+
+Use when asked for an animated explainer video in the Ends style: a one-colour ball pen doodle hero inside a thick-ink, halftone comic world, with a dry second-person story, jokes staged in the picture and a voice timed word by word. Covers the whole job: idea, facts, script, voice, word timing, shot plan, every picture drawn in code, sound, render and checks. Not for editing footage that is already shot, and not for AI video generators.
+
+- [`finn-ends/SKILL.md`](finn-ends/SKILL.md) - main skill: the eight rules that are never broken, setup, the twelve steps in order, what to do when the user is not happy, the files of a film.
+- [`finn-ends/references/`](finn-ends/references/) - look, script, shots, engine, sound, checks.
+- [`finn-ends/template/`](finn-ends/template/) - the working film: canvas engine, word timing, shot sheets, render, voice, mix.
+- [`finn-ends/scripts/new.py`](finn-ends/scripts/new.py) - makes a new film folder from the template.
+
+Install: `npx skills add Jeff9James/skills --skill finn-ends`
